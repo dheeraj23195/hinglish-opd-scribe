@@ -16,5 +16,14 @@
     "critical_per_consult": 1.1666666666666667,
     "major_per_consult": 2.4166666666666665,
     "pct_consults_with_critical": 66.66666666666666
+  },
+  "faster-whisper-medium|clean|drugbias_heldout_v2": {
+    "n": 12,
+    "wer": 0.5479501365711474,
+    "cs_wer": 0.4394114450544954,
+    "clinical_error_score": 11.666666666666666,
+    "critical_per_consult": 0.9166666666666666,
+    "major_per_consult": 2.25,
+    "pct_consults_with_critical": 58.333333333333336
   }
 }
