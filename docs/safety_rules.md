@@ -25,5 +25,6 @@ Code: `src/opdscribe/safety.py`. Patient age, weight and pregnancy come from `sr
 | Child dose per kg | under 12, weight known: paracetamol > 15 mg/kg per dose, ibuprofen > 10 mg/kg per dose | major | |
 | Child daily dose per kg | under 12, weight known: paracetamol > 60 mg/kg/day (critical), ibuprofen > 40 mg/kg/day (major) | critical / major | |
 | Child with no weight | under 12 on paracetamol or ibuprofen, weight not recorded | minor | |
+| Child syrup, strength unknown | under 12, syrup in ml with no strength said | minor | |
 
-**Known limits.** Syrup doses in ml are not converted to mg, because the strength (e.g. 250 mg/5 ml) is not captured yet, so per-kg checks are skipped for syrups. Combination tablets assume one tablet per dose. There are no kidney or liver checks: these need creatinine or eGFR in the note. Pregnancy trimester is not used.
+**Known limits.** Syrup doses in ml are converted to mg only when the strength was said right after the name ("Calpol 250 syrup" is read as 250 mg per 5 ml, the Indian naming convention; "120 mg/5 ml" also works). Otherwise the scribe raises a minor "strength not captured" prompt instead of guessing. When the strength is said as "120 mg/5 ml" before the volume, the extractor currently takes 120 mg as the dose, so that phrasing is not checked. Combination tablets assume one tablet per dose. There are no kidney or liver checks: these need creatinine or eGFR in the note. Pregnancy trimester is not used.

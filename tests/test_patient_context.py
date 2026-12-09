@@ -89,3 +89,13 @@ def test_doctor_edit_sets_context():
     assert not any(f.kind.startswith("child") for f in r.note.safety_flags)
     r.note.age_years, r.note.weight_kg = 4, 15
     assert any(f.kind == "child_daily_per_kg" for f in s.finalize(r.note).note.safety_flags)
+
+
+def test_child_syrup_strength_from_brand_number():
+    kid = ("attendant", "4 saal ka bachcha hai, wajan 15 kilo")
+    hi = run(kid, ("doctor", "Calpol 250 syrup 7.5 ml din mein teen baar"))  # 375 mg = 25 mg/kg
+    assert {("child_dose_per_kg", "major"), ("child_daily_per_kg", "critical")} <= kinds(hi)
+    unknown = run(kid, ("doctor", "Calpol syrup 5 ml din mein teen baar"))
+    assert ("child_syrup_strength_unknown", "minor") in kinds(unknown)
+    ok = run(kid, ("doctor", "Calpol 250 syrup 4 ml din mein teen baar"))  # 200 mg = 13 mg/kg, 40 mg/kg/day
+    assert not {k for k, _ in kinds(ok)} & {"child_dose_per_kg", "child_daily_per_kg", "child_syrup_strength_unknown"}

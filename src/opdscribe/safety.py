@@ -6,6 +6,8 @@ few and conservative.
 """
 from __future__ import annotations
 
+import re
+
 from .lexicon import drugs
 from .schema import ClinicalNote, SafetyFlag
 
@@ -146,9 +148,33 @@ CHILD_AGE = 12  # below this, weight-based dosing applies
 PAED_MG_PER_KG = {"paracetamol": (15, 60), "ibuprofen": (10, 40)}  # (per dose, per day), usual maxima
 
 
+_STRENGTH = [  # applied to the text right after the medicine's name
+    (re.compile(r"(\d+(?:\.\d+)?)\s*mg\s*(?:/|per|in)\s*(\d+(?:\.\d+)?)\s*ml", re.I), lambda m: float(m[1]) / float(m[2])),
+    (re.compile(r"^\W*(\d{2,3})\s*(?:/\s*5\s*(?:ml)?\s*)?(?:syrup|syp|syr|suspension|susp)\b", re.I), lambda m: float(m[1]) / 5),
+]
+
+
+def liquid_strength(m, db) -> float | None:
+    """mg per ml of a syrup, only when it was said ("Calpol 250 syrup" = 250 mg/5 ml, "120 mg/5 ml")."""
+    text = (m.evidence or "").lower()
+    for form in sorted(db[m.drug_id].surface_forms, key=len, reverse=True):
+        i = re.search(r"\b" + re.escape(form.lower()) + r"\b", text)
+        if i:
+            window = re.split(r"[.;\n]", text[i.end(): i.end() + 40])[0]
+            for rx, f in _STRENGTH:
+                hit = rx.search(window)
+                if hit:
+                    return f(hit)
+            return None
+    return None
+
+
 def _per_dose_mg(m, db) -> dict[str, float]:
-    """mg of each active ingredient in one dose (empty when it can't be worked out, e.g. syrup in ml)."""
+    """mg of each active ingredient in one dose (empty when it can't be worked out, e.g. syrup of unknown strength)."""
     d = db[m.drug_id]
+    if m.dose_unit == "ml" and not d.ingredients:
+        k = liquid_strength(m, db)
+        return {m.drug_id: m.dose_value * k} if k and m.dose_value else {}
     if d.ingredients:
         tabs = m.dose_value if (m.dose_unit or "").startswith("tab") and m.dose_value else 1.0
         return {ing: mg * tabs for ing, mg in d.ingredients if mg}
@@ -207,6 +233,10 @@ def _child(note: ClinicalNote, db) -> list[SafetyFlag]:
     daily: dict[str, float] = {}
     for m in paed:
         n = PER_DAY.get(m.frequency or "")
+        if m.dose_unit == "ml" and not _per_dose_mg(m, db):
+            out.append(SafetyFlag("child_syrup_strength_unknown", "minor",
+                                  f"{_label(db, m.drug_id)} {m.dose_value or 0:g} ml: syrup strength (mg per 5 ml) not captured, so the dose per kg can't be checked."))
+            continue
         for ing, mg in _per_dose_mg(m, db).items():
             if ing not in PAED_MG_PER_KG:
                 continue
