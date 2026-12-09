@@ -25,8 +25,8 @@ The owner column follows the contribution split on the mid-term slides.
 |---|---|---|---|
 | Drug list from 28 to 64 drugs (247 names): Indian brands and combination products with ingredients | ✅ | Sahaj | No regression on either held-out set; clashing brands removed (Rablet vs "tablet", Reactin vs "reaction") |
 | Duplicate-ingredient, two-NSAID and daily-dose-ceiling checks | ✅ | Rishita | Ingredient level, so Dolo + Sinarest counts as two sources of paracetamol; over 4 g a day is critical |
-| SNOMED drug codes checked on public SNOMED browsers | ✅ | Shivansh, Arnav | 46/64 `verified-web`; fixed metformin (product code was used instead of substance). See docs/terminology.md |
-| Final check of all codes against the SNOMED CT India release and India Drug Extension | ⏳ | Shivansh, Arnav | Needs the free NRCeS affiliate licence login; also 8 old `recalled` drug codes and the concept codes |
+| SNOMED drug and concept codes checked on public SNOMED browsers | ✅ | Shivansh, Arnav | Drugs 54/64 `verified-web` (10 combinations/ORS left uncoded on purpose); concepts 40/40 `verified-web`; fixed metformin (product code was used instead of substance). See docs/terminology.md |
+| Final check of all codes against the SNOMED CT India release and India Drug Extension | ⏳ | Shivansh, Arnav | Needs the free NRCeS affiliate licence login. Public-browser checks are done; this is the last step before clinical use |
 | Grow the concepts list (40 today) from the outside-consult lexicon gaps | ⏳ | Sahaj | Let real gaps decide what to add |
 | Pregnancy, renal and child-dose checks | 💡 | Rishita | Need age, weight and pregnancy fields in the note first |
 
