@@ -58,3 +58,14 @@ def test_app_draft_is_not_saved_until_doctor_confirms():
     assert not at.exception
     assert "saved" in at.session_state
     assert any("Saved to this patient's history." in s.value for s in at.success)
+
+
+def test_app_doctor_sets_child_age_and_weight_and_flags_update():
+    at = st_testing.AppTest.from_file(APP, default_timeout=60).run()
+    next(b for b in at.button if b.label == "Write the note").click().run()
+    k = at.session_state["draft_id"]
+    at.number_input(key=f"age{k}").set_value(4.0)
+    at.number_input(key=f"wt{k}").set_value(15.0).run()
+    assert not at.exception
+    msgs = [e.value for e in at.error] + [w.value for w in at.warning]
+    assert any("mg/kg" in m for m in msgs), msgs

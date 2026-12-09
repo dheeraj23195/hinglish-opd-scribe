@@ -105,6 +105,12 @@ def edit_draft(note, key: int):
     """Doctor-in-the-loop: every extracted fact is editable before signing."""
     ddb, cdb = drugs(), concepts()
     dl, cl, al = _drug_labels(), _concept_labels({"symptom", "condition"}), _concept_labels({"allergy"})
+    st.markdown("**Patient** · used by the pregnancy and child-dose checks; blank means not known")
+    c1, c2, c3 = st.columns(3)
+    age = c1.number_input("Age (years)", min_value=0.0, max_value=120.0, step=1.0, value=note.age_years, key=f"age{key}")
+    weight = c2.number_input("Weight (kg)", min_value=0.0, max_value=250.0, step=0.5, value=note.weight_kg, key=f"wt{key}")
+    preg_opts = {"Not known": None, "Pregnant": True, "Not pregnant": False}
+    preg = c3.selectbox("Pregnancy", list(preg_opts), index=[None, True, False].index(note.pregnant), key=f"preg{key}")
     st.markdown("**Medicines** · edit, add or delete rows")
     med_df = pd.DataFrame([{"medicine": ddb[m.drug_id].generic, "dose": m.dose_value, "unit": m.dose_unit or "",
                             "how often": m.frequency or "", "days": m.duration_days, "evidence": m.evidence}
@@ -130,6 +136,7 @@ def edit_draft(note, key: int):
 
     old_ev = {(m.drug_id): m.evidence for m in note.medications}
     edited = copy.deepcopy(note)
+    edited.age_years, edited.weight_kg, edited.pregnant = age, (weight or None), preg_opts[preg]
     edited.medications = []
     for r in med_df.to_dict("records"):
         if not r.get("medicine") or r["medicine"] not in dl:

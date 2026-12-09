@@ -78,6 +78,10 @@ class ClinicalNote:
     vitals: list[Vital] = field(default_factory=list)
     advice: list[str] = field(default_factory=list)
     follow_up_days: Optional[float] = None
+    # patient context used by the safety checks (v0.3); None = not mentioned
+    age_years: Optional[float] = None
+    weight_kg: Optional[float] = None
+    pregnant: Optional[bool] = None
     safety_flags: list[SafetyFlag] = field(default_factory=list)
     prior_context: Optional[dict] = None
 

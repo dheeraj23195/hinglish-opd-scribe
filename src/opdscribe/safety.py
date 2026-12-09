@@ -58,6 +58,8 @@ def check(note: ClinicalNote, known_allergies: set[str] | None = None) -> list[S
 
     flags += _duplicates(note, db)
     flags += _daily_dose(note, db)
+    flags += _pregnancy(note, db)
+    flags += _child(note, db)
     return flags
 
 
@@ -124,4 +126,101 @@ def _daily_dose(note: ClinicalNote, db) -> list[SafetyFlag]:
             sev = "critical" if ing in CRITICAL_OVERDOSE else "major"
             out.append(SafetyFlag("dose_above_max", sev,
                                   f"{db[ing].generic}: {mg:g} mg a day across the prescription, above the usual adult maximum of {cap:g} mg/day."))
+    return out
+
+
+# ---------------- pregnancy and children (v0.3) ----------------
+# Need age / weight / pregnancy on the note (said in the consult or set by the
+# doctor in the draft). Wording says "usually avoided" on purpose: these are
+# prompts to double-check, and the rule list must be reviewed by doctors.
+
+PREGNANCY_AVOID = {  # drug class -> (severity, why)
+    "arb": ("critical", "ARBs can harm the baby's kidneys and are not used in pregnancy"),
+    "statin": ("major", "statins are usually stopped during pregnancy"),
+    "tetracycline": ("major", "tetracyclines can affect the baby's teeth and bones"),
+    "fluoroquinolone": ("major", "fluoroquinolones are usually avoided in pregnancy"),
+    "nsaid": ("major", "NSAIDs are usually avoided in pregnancy, especially after 20 weeks"),
+}
+LOW_DOSE_ASPIRIN_MG = 150
+CHILD_AGE = 12  # below this, weight-based dosing applies
+PAED_MG_PER_KG = {"paracetamol": (15, 60), "ibuprofen": (10, 40)}  # (per dose, per day), usual maxima
+
+
+def _per_dose_mg(m, db) -> dict[str, float]:
+    """mg of each active ingredient in one dose (empty when it can't be worked out, e.g. syrup in ml)."""
+    d = db[m.drug_id]
+    if d.ingredients:
+        tabs = m.dose_value if (m.dose_unit or "").startswith("tab") and m.dose_value else 1.0
+        return {ing: mg * tabs for ing, mg in d.ingredients if mg}
+    if m.dose_value and (m.dose_unit or "mg") in UNIT_MG:
+        return {m.drug_id: m.dose_value * UNIT_MG[m.dose_unit or "mg"]}
+    return {}
+
+
+def _classes(db, drug_id: str) -> set[str]:
+    d = db[drug_id]
+    return {d.drug_class} | {db[i].drug_class for i, _ in d.ingredients if i in db}
+
+
+def _pregnancy(note: ClinicalNote, db) -> list[SafetyFlag]:
+    if note.pregnant is not True:
+        return []
+    out: list[SafetyFlag] = []
+    for m in note.medications:
+        dose = _per_dose_mg(m, db)
+        for cls in sorted(_classes(db, m.drug_id) & PREGNANCY_AVOID.keys()):
+            if cls == "nsaid" and set(dose) <= {"aspirin"} and dose.get("aspirin", 0) and dose["aspirin"] <= LOW_DOSE_ASPIRIN_MG:
+                out.append(SafetyFlag("pregnancy_low_dose_aspirin", "minor",
+                                      f"{_label(db, m.drug_id)} {dose['aspirin']:g} mg in a pregnant patient: low-dose aspirin is sometimes intended; confirm."))
+                continue
+            sev, why = PREGNANCY_AVOID[cls]
+            out.append(SafetyFlag("pregnancy_caution", sev, f"{_label(db, m.drug_id)} prescribed and the patient is pregnant: {why}."))
+    return out
+
+
+def _child(note: ClinicalNote, db) -> list[SafetyFlag]:
+    age = note.age_years
+    if age is None or age >= 18:
+        return []
+    out: list[SafetyFlag] = []
+    years = f"{age:g}-year-old" if age >= 1 else f"{round(age * 12):g}-month-old"
+    for m in note.medications:
+        cls = _classes(db, m.drug_id)
+        comps = {i for i, _ in db[m.drug_id].components()}
+        name = _label(db, m.drug_id)
+        if "aspirin" in comps and age < 16:
+            out.append(SafetyFlag("child_aspirin", "major", f"{name} for a {years}: aspirin is avoided under 16 (Reye's syndrome)."))
+        if "tramadol" in comps and age < 12:
+            out.append(SafetyFlag("child_tramadol", "critical", f"{name} for a {years}: tramadol is not used under 12 (breathing risk)."))
+        if "fluoroquinolone" in cls:
+            out.append(SafetyFlag("child_fluoroquinolone", "major", f"{name} for a {years}: fluoroquinolones are generally avoided in children; confirm indication."))
+        if "tetracycline" in cls and age < 8:
+            out.append(SafetyFlag("child_tetracycline", "major", f"{name} for a {years}: tetracyclines can stain teeth under 8."))
+
+    if age >= CHILD_AGE:
+        return out
+    paed = [m for m in note.medications if {i for i, _ in db[m.drug_id].components()} & PAED_MG_PER_KG.keys()]
+    if paed and not note.weight_kg:
+        out.append(SafetyFlag("child_no_weight", "minor",
+                              f"Child ({years}): weight not recorded, so the {', '.join(sorted({_label(db, m.drug_id) for m in paed}))} dose per kg can't be checked."))
+        return out
+    daily: dict[str, float] = {}
+    for m in paed:
+        n = PER_DAY.get(m.frequency or "")
+        for ing, mg in _per_dose_mg(m, db).items():
+            if ing not in PAED_MG_PER_KG:
+                continue
+            per_kg = mg / note.weight_kg
+            cap_dose, _ = PAED_MG_PER_KG[ing]
+            if per_kg > cap_dose + 1e-6:
+                out.append(SafetyFlag("child_dose_per_kg", "major",
+                                      f"{_label(db, m.drug_id)}: {mg:g} mg per dose is {per_kg:.0f} mg/kg for a child weighing {note.weight_kg:g} kg; usual maximum is {cap_dose} mg/kg per dose."))
+            if n:
+                daily[ing] = daily.get(ing, 0.0) + mg * n
+    for ing, mg in daily.items():
+        per_kg = mg / note.weight_kg
+        cap = PAED_MG_PER_KG[ing][1]
+        if per_kg > cap + 1e-6:
+            out.append(SafetyFlag("child_daily_per_kg", "critical" if ing in CRITICAL_OVERDOSE else "major",
+                                  f"{db[ing].generic}: {mg:g} mg a day is {per_kg:.0f} mg/kg/day for a child weighing {note.weight_kg:g} kg; usual maximum is {cap} mg/kg/day."))
     return out

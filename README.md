@@ -84,8 +84,9 @@ Method notes: normaliser changes were guided only by the synthetic (dev) transcr
 | `src/opdscribe/normalize.py` | tokenise, Devanagari→Roman, phonetic keys, canonicalisation, number words |
 | `src/opdscribe/lexicon/*.tsv` | Hinglish surface forms → SNOMED CT (symptoms, conditions, allergies, drugs + WHO AWaRe group) |
 | `src/opdscribe/extract.py` | rule-based fact extraction with negation, Q→A linking, roles |
-| `src/opdscribe/safety.py` | allergy conflicts, antibiotic-for-viral, NSAID-in-dengue, Watch antibiotics; v0.3: duplicate ingredients, two NSAIDs, daily-dose ceilings |
+| `src/opdscribe/safety.py` | allergy conflicts, antibiotic-for-viral, NSAID-in-dengue, Watch antibiotics; v0.3: duplicate ingredients, two NSAIDs, daily-dose ceilings, pregnancy and child (per-kg) checks — see [docs/safety_rules.md](docs/safety_rules.md) |
 | `src/opdscribe/patient_summary.py` | v0.3: medicine summary for the patient in Hindi and Roman Hinglish |
+| `src/opdscribe/patient_context.py` | v0.3: age, weight and pregnancy status said in the consult |
 | `src/opdscribe/redact.py` | v0.3: hides names, phone and ID numbers, emails before extraction (on by default) |
 | `src/opdscribe/memory.py` | SQLite longitudinal store, prior context, medication reconciliation |
 | `src/opdscribe/fhir.py` | FHIR R4 document Bundle (OPConsultRecord-style) |

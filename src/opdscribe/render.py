@@ -12,6 +12,12 @@ def _term(cid: str) -> str:
 def to_markdown(note: ClinicalNote, reconciliation: dict | None = None) -> str:
     ddb = drugs()
     L = [f"# OPD note — patient {note.patient_id} — {note.date}", "", "_AI draft. Verify before signing._", ""]
+    who = [x for x in (f"{note.age_years:g} y" if note.age_years is not None and note.age_years >= 1 else
+                       (f"{round(note.age_years * 12):g} months" if note.age_years is not None else ""),
+                       f"{note.weight_kg:g} kg" if note.weight_kg else "",
+                       {True: "**pregnant**", False: "not pregnant"}.get(note.pregnant, "")) if x]
+    if who:
+        L += ["Patient: " + ", ".join(who), ""]
     pc = note.prior_context or {}
     if pc.get("n_previous_visits"):
         L += ["## Since last visit", f"- Previous visits: {pc['n_previous_visits']} (last: {pc.get('last_visit_date', '?')})"]

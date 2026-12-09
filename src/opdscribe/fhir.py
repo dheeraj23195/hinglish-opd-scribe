@@ -108,6 +108,19 @@ def to_fhir(note: ClinicalNote, deterministic_ids: bool = False) -> dict[str, An
             obs["valueQuantity"] = {"value": v.value, "unit": v.unit, "system": UCUM, "code": v.unit}
         add(obs, "vitals")
 
+    if note.weight_kg:  # LOINC 29463-7 Body weight (FHIR vital-signs body weight profile)
+        add({"resourceType": "Observation", "id": uid(), "status": "preliminary",
+             "category": [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs"}]}],
+             "code": _cc(LOINC, "29463-7", "Body weight"),
+             "subject": {"reference": f"Patient/{pid}"}, "encounter": {"reference": f"Encounter/{eid}"},
+             "valueQuantity": {"value": note.weight_kg, "unit": "kg", "system": UCUM, "code": "kg"}}, "vitals")
+    if note.pregnant is not None:  # LOINC 82810-3 Pregnancy status; SNOMED 77386006 Pregnant / 60001007 Not pregnant (IPS value set)
+        add({"resourceType": "Observation", "id": uid(), "status": "preliminary",
+             "category": [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "social-history"}]}],
+             "code": _cc(LOINC, "82810-3", "Pregnancy status"),
+             "subject": {"reference": f"Patient/{pid}"}, "encounter": {"reference": f"Encounter/{eid}"},
+             "valueCodeableConcept": _cc(SCT, "77386006", "Pregnant") if note.pregnant else _cc(SCT, "60001007", "Not pregnant")}, "history")
+
     for m in note.medications:
         d = ddb[m.drug_id]
         dosage: dict = {"text": " ".join(str(x) for x in (d.generic, f"{m.dose_value:g} {m.dose_unit}" if m.dose_value else "", m.frequency or "", f"x {m.duration_days:g} days" if m.duration_days else "") if x)}
@@ -132,6 +145,8 @@ def to_fhir(note: ClinicalNote, deterministic_ids: bool = False) -> dict[str, An
               "vitals": "Vital signs", "diagnosis": "Diagnosis", "medications": "Medications"}
     comp_sections = [{"title": titles[k], "entry": [{"reference": r} for r in v]} for k, v in sections.items() if v]
     extra = []
+    if note.age_years is not None:
+        extra.append(f"Age stated in consult: {note.age_years:g} years")
     if note.safety_flags:
         extra.append("Safety flags: " + " | ".join(f"[{f.severity}] {f.message}" for f in note.safety_flags))
     if note.prior_context and note.prior_context.get("n_previous_visits"):

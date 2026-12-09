@@ -7,6 +7,7 @@ from typing import Optional
 from . import fhir, safety
 from .extract import extract
 from .memory import PatientMemory, reconcile
+from .patient_context import extract_context
 from .redact import redact_turns
 from .render import to_markdown
 from .schema import ClinicalNote, Turn
@@ -38,6 +39,9 @@ class Scribe:
         if self.redact:
             turns, hidden = redact_turns(turns)
         note = extract(turns, patient_id, encounter_id, date)
+        for k, v in extract_context(turns).items():
+            if getattr(note, k) is None:
+                setattr(note, k, v)
         res = self.finalize(note)
         res.redactions = hidden
         if save:
