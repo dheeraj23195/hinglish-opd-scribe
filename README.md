@@ -84,7 +84,8 @@ Method notes: normaliser changes were guided only by the synthetic (dev) transcr
 | `src/opdscribe/normalize.py` | tokenise, Devanagari→Roman, phonetic keys, canonicalisation, number words |
 | `src/opdscribe/lexicon/*.tsv` | Hinglish surface forms → SNOMED CT (symptoms, conditions, allergies, drugs + WHO AWaRe group) |
 | `src/opdscribe/extract.py` | rule-based fact extraction with negation, Q→A linking, roles |
-| `src/opdscribe/safety.py` | allergy conflicts, antibiotic-for-viral, NSAID-in-dengue, Watch antibiotics |
+| `src/opdscribe/safety.py` | allergy conflicts, antibiotic-for-viral, NSAID-in-dengue, Watch antibiotics; v0.3: duplicate ingredients, two NSAIDs, daily-dose ceilings |
+| `src/opdscribe/patient_summary.py` | v0.3: medicine summary for the patient in Hindi and Roman Hinglish |
 | `src/opdscribe/memory.py` | SQLite longitudinal store, prior context, medication reconciliation |
 | `src/opdscribe/fhir.py` | FHIR R4 document Bundle (OPConsultRecord-style) |
 | `src/opdscribe/metrics/` | WER, CS-WER, concept-level clinical error score |
@@ -95,17 +96,15 @@ Method notes: normaliser changes were guided only by the synthetic (dev) transcr
 | `app/app.py` | Streamlit demo |
 | `scripts/asr_benchmark.py`, `scripts/analyze_asr.py` | real-ASR benchmark and analysis |
 | `src/opdscribe/sim/` | synthetic consult generator, ASR-noise simulator |
-| `data/` | synthetic (83), held-out (8), example consult |
+| `data/` | synthetic (83), held-out v1 (8) and v2 (12, frozen), example consult, `outside/` (kit example) |
 | `scripts/run_experiments.py` | reproduces every number above |
+| `scripts/import_outside_consults.py` | v0.3: converts consults written by outside writers ([kit](docs/outside_consult_kit.md)) to gold JSONL, reporting lexicon gaps |
+| `scripts/eval_asr_cache.py` | v0.3: re-scores cached Whisper transcripts with the current extractor |
+| `ROADMAP.md` | v0.3 plan with status and owners |
 
-## Roadmap (after mid-term)
+## Roadmap
 
-1. **Real voices:** consented role-play recordings with OPD-babble noise (implemented, not yet run); compare Whisper medium/large, AI4Bharat models and AWS Transcribe (hi-IN).
-2. **Fix the dominant failure:** drug names. Contextual biasing (Whisper `initial_prompt`/hotwords with the drug lexicon) and fuzzier cross-script drug matching.
-3. **Calibrate:** two or more doctors rate the 114 items; refit weights; report the note-level clinical error score as the primary metric.
-4. **LLM arm** vs rules on frozen held-out v2, with and without the rule safety net.
-5. **Kannada** lexicon and scripts (deployment language for Karnataka).
-6. Validate all codes against the SNOMED CT India release + India Drug Extension.
+See [ROADMAP.md](ROADMAP.md): outside-written test consults, doctor-set harm weights, a larger lexicon with Whisper drug hints, real voices, and product work (editable draft, patient summary, time-saved pilot).
 
 ## License
 

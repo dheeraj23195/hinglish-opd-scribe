@@ -40,6 +40,22 @@ class Drug:
     aware_group: str  # WHO AWaRe: Access / Watch / Reserve
     code_status: str
     surface_forms: tuple[str, ...]
+    # combination products: ((ingredient drug_id, mg per tablet or None), ...); empty = the drug itself
+    ingredients: tuple[tuple[str, Optional[float]], ...] = ()
+    max_daily_mg: Optional[float] = None  # usual adult maximum per day, for review flags only
+
+    def components(self) -> tuple[tuple[str, Optional[float]], ...]:
+        return self.ingredients or ((self.drug_id, None),)
+
+
+def _parse_ingredients(raw: str) -> tuple[tuple[str, Optional[float]], ...]:
+    out = []
+    for part in (raw or "").split("|"):
+        if not part.strip():
+            continue
+        name, _, mg = part.partition(":")
+        out.append((name.strip(), float(mg) if mg.strip() else None))
+    return tuple(out)
 
 
 def _read_tsv(name: str) -> list[dict]:
@@ -65,6 +81,8 @@ def drugs() -> dict[str, Drug]:
         out[r["drug_id"]] = Drug(
             r["drug_id"], r["generic"], r["snomed_substance_code"], r["drug_class"], r["is_antibiotic"] == "1",
             r["aware_group"], r["code_status"], tuple(s.strip() for s in r["surface_forms"].split("|") if s.strip()),
+            _parse_ingredients(r.get("ingredients", "")),
+            float(r["max_daily_mg"]) if (r.get("max_daily_mg") or "").strip() else None,
         )
     return out
 

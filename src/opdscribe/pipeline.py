@@ -32,11 +32,18 @@ class Scribe:
 
     def run(self, turns: list[Turn], patient_id: str, encounter_id: str, date: str, save: bool = True) -> ScribeResult:
         note = extract(turns, patient_id, encounter_id, date)
-        prior = self.memory.prior_context(patient_id, before_date=date) if self.use_memory else {}
+        res = self.finalize(note)
+        if save:
+            self.memory.save(res.note)
+        return res
+
+    def finalize(self, note: ClinicalNote) -> ScribeResult:
+        """(Re)build safety flags, reconciliation, FHIR and markdown for a note.
+
+        Called after extraction, and again whenever the doctor edits the draft,
+        so the safety checks always reflect what will actually be signed."""
+        prior = self.memory.prior_context(note.patient_id, before_date=note.date) if self.use_memory else {}
         note.prior_context = prior
         note.safety_flags = safety.check(note, known_allergies=set(prior.get("known_allergies", [])))
         rec = reconcile(note, prior)
-        bundle = fhir.to_fhir(note)
-        if save:
-            self.memory.save(note)
-        return ScribeResult(note, bundle, to_markdown(note, rec), rec)
+        return ScribeResult(note, fhir.to_fhir(note), to_markdown(note, rec), rec)

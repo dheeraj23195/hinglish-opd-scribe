@@ -1,0 +1,22 @@
+id: OX-EXAMPLE-1
+writer: AB, MBBS final year
+date: 2026-12-15
+scenario: fever and cough in a young adult
+
+D: Haan ji, batayiye kya takleef hai?
+P: Doctor sahab, chaar din se bukhar aa raha hai, raat ko zyada. Badan bhi toot raha hai.
+D: Khansi hai? Saans phoolti hai?
+P: Halki khansi hai, saans theek hai.
+D: Kisi dawai se allergy?
+P: Nahi, koi allergy nahi.
+D: Temperature 101 hai. Viral lag raha hai. Dolo 650 din mein teen baar, teen din. Cetzine raat ko ek, paanch din. Paani zyada piyo. Teen din mein theek na ho to dobara aana.
+
+[answer]
+symptoms: fever (yes, 4 days); body ache (yes); cough (yes); breathlessness (no)
+history: -
+diagnosis: viral fever
+allergies: none
+medicines: Dolo 650 | 650 mg | TDS | 3 days; Cetzine | 10 mg | HS | 5 days
+vitals: temperature 101
+follow-up: 3 days
+flags: -

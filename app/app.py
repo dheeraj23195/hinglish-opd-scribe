@@ -1,8 +1,9 @@
 """Interactive demo: streamlit run app/app.py
 
-Tab 1  Scribe: paste a Hinglish consult (or pick an example) -> SOAP note,
-       SNOMED/LOINC-coded facts with evidence, safety flags, FHIR bundle.
-       Visits are remembered per patient ID for the session's lifetime.
+Tab 1  Scribe: paste a Hinglish consult (or pick an example) -> editable draft
+       (medicines, findings, allergies) with live safety checks, SOAP note,
+       SNOMED-coded FHIR bundle and a Hindi/Hinglish summary for the patient.
+       The note is saved to the patient's history only after the doctor confirms.
 Tab 2  Metric playground: what was said vs what ASR heard -> WER, CS-WER
        and the clinical errors it causes in the note.
 """
@@ -22,21 +23,25 @@ sys.path.insert(0, str(ROOT / "src"))
 # opdscribe modules (they live outside app/) and the cached Scribe. Drop both
 # if they predate the current code so the app never mixes old and new.
 import opdscribe.memory as _mem  # noqa: E402
+import opdscribe.pipeline as _pipe  # noqa: E402
 
-if not hasattr(_mem.PatientMemory, "visits"):
+if not hasattr(_mem.PatientMemory, "visits") or not hasattr(_pipe.Scribe, "finalize"):
     for _k in [k for k in sys.modules if k == "opdscribe" or k.startswith("opdscribe.")]:
         del sys.modules[_k]
     st.cache_resource.clear()
     st.cache_data.clear()
 
+import copy  # noqa: E402
+
 from opdscribe import fhir  # noqa: E402
+from opdscribe import patient_summary  # noqa: E402
 from opdscribe.extract import extract  # noqa: E402
 from opdscribe.lexicon import concepts, drugs  # noqa: E402
 from opdscribe.memory import PatientMemory  # noqa: E402
 from opdscribe.metrics import clinical_error_score, compare_notes, cs_wer, wer  # noqa: E402
 from opdscribe.normalize import normalize_text  # noqa: E402
 from opdscribe.pipeline import Scribe  # noqa: E402
-from opdscribe.schema import Turn  # noqa: E402
+from opdscribe.schema import Allergy, Finding, Medication, Turn  # noqa: E402
 
 st.set_page_config(page_title="Hinglish OPD scribe", page_icon="🩺", layout="wide")
 
@@ -84,6 +89,121 @@ def to_text(c: dict) -> str:
     return "\n".join(f"{tag.get(t['speaker'], t['speaker'])}: {t['text']}" for t in c["turns"])
 
 
+
+FREQS = ["OD", "BD", "TDS", "QID", "HS", "SOS"]
+
+
+def _drug_labels() -> dict[str, str]:
+    return {d.generic: k for k, d in drugs().items()}
+
+
+def _concept_labels(cats: set[str]) -> dict[str, str]:
+    return {c.preferred_term: k for k, c in concepts().items() if c.category in cats}
+
+
+def edit_draft(note, key: int):
+    """Doctor-in-the-loop: every extracted fact is editable before signing."""
+    ddb, cdb = drugs(), concepts()
+    dl, cl, al = _drug_labels(), _concept_labels({"symptom", "condition"}), _concept_labels({"allergy"})
+    st.markdown("**Medicines** · edit, add or delete rows")
+    med_df = pd.DataFrame([{"medicine": ddb[m.drug_id].generic, "dose": m.dose_value, "unit": m.dose_unit or "",
+                            "how often": m.frequency or "", "days": m.duration_days, "evidence": m.evidence}
+                           for m in note.medications],
+                          columns=["medicine", "dose", "unit", "how often", "days", "evidence"])
+    med_df = st.data_editor(med_df, num_rows="dynamic", hide_index=True, width="stretch", key=f"meds{key}",
+                            column_config={
+                                "medicine": st.column_config.SelectboxColumn(options=sorted(dl), required=True),
+                                "unit": st.column_config.SelectboxColumn(options=["", "mg", "g", "mcg", "ml", "tab", "puff"]),
+                                "how often": st.column_config.SelectboxColumn(options=[""] + FREQS),
+                                "dose": st.column_config.NumberColumn(min_value=0.0),
+                                "days": st.column_config.NumberColumn(min_value=0.0),
+                                "evidence": st.column_config.TextColumn(disabled=True)})
+    st.markdown("**Symptoms and diagnoses**")
+    f_df = pd.DataFrame([{"finding": cdb[f.concept_id].preferred_term, "present": f.present, "diagnosis": f.is_diagnosis,
+                          "days": f.duration_days, "evidence": f.evidence} for f in note.findings],
+                        columns=["finding", "present", "diagnosis", "days", "evidence"])
+    f_df = st.data_editor(f_df, num_rows="dynamic", hide_index=True, width="stretch", key=f"finds{key}",
+                          column_config={"finding": st.column_config.SelectboxColumn(options=sorted(cl), required=True),
+                                         "evidence": st.column_config.TextColumn(disabled=True)})
+    allergies = st.multiselect("Allergies", sorted(al), default=[cdb[a.concept_id].preferred_term for a in note.allergies],
+                               key=f"alg{key}")
+
+    old_ev = {(m.drug_id): m.evidence for m in note.medications}
+    edited = copy.deepcopy(note)
+    edited.medications = []
+    for r in med_df.to_dict("records"):
+        if not r.get("medicine") or r["medicine"] not in dl:
+            continue
+        did = dl[r["medicine"]]
+        num = lambda v: None if v is None or pd.isna(v) else float(v)  # noqa: E731
+        edited.medications.append(Medication(did, num(r.get("dose")), r.get("unit") or None, r.get("how often") or None,
+                                             num(r.get("days")), r.get("evidence") or old_ev.get(did, "added by doctor")))
+    edited.findings = []
+    for r in f_df.to_dict("records"):
+        if not r.get("finding") or r["finding"] not in cl:
+            continue
+        cid = cl[r["finding"]]
+        days = r.get("days")
+        edited.findings.append(Finding(cid, cdb[cid].category, bool(r.get("present", True)),
+                                       None if days is None or pd.isna(days) else float(days), "doctor" if r.get("diagnosis") else "patient",
+                                       bool(r.get("diagnosis")), r.get("evidence") or "added by doctor"))
+    prev = {a.concept_id: a for a in note.allergies}
+    edited.allergies = [prev.get(al[t]) or Allergy(al[t], "added by doctor") for t in allergies]
+    return edited
+
+
+def show_draft(note, key: int) -> None:
+    left, right = st.columns([3, 2])
+    with left:
+        st.subheader("Review the draft")
+        st.caption("Fix anything the scribe got wrong. Safety checks, the note and the patient summary update as you edit.")
+        edited = edit_draft(note, key)
+    res = get_scribe().finalize(edited)
+    with right:
+        st.subheader("Safety checks")
+        if res.note.safety_flags:
+            for f in res.note.safety_flags:
+                (st.error if f.severity == "critical" else st.warning if f.severity == "major" else st.info)(f"**{f.severity.upper()}**: {f.message}")
+        else:
+            st.success("No safety flags")
+        if res.reconciliation:
+            st.markdown("**Since last visit**")
+            st.json(res.reconciliation)
+        st.subheader("For the patient")
+        hi, ro = st.tabs(["हिंदी", "Hinglish"])
+        with hi:
+            st.markdown(patient_summary.summary(res.note, hindi=True))
+        with ro:
+            st.markdown(patient_summary.summary(res.note, hindi=False))
+        st.download_button("Download patient summary (.txt)",
+                           patient_summary.summary(res.note, True) + "\n\n" + patient_summary.summary(res.note, False),
+                           file_name=f"{res.note.encounter_id}-patient.txt")
+    st.divider()
+    n1, n2 = st.columns([3, 2])
+    with n1:
+        st.markdown(res.markdown)
+    with n2:
+        try:
+            fhir.validate(res.fhir_bundle)
+            st.caption(f"✅ FHIR R4 document bundle validates ({len(res.fhir_bundle['entry'])} resources)")
+        except Exception as e:  # pragma: no cover
+            st.caption(f"⚠️ FHIR validation: {e}")
+        cdb, ddb = concepts(), drugs()
+        codes = [{"fact": cdb[f.concept_id].preferred_term, "SNOMED CT": cdb[f.concept_id].snomed_code or "(text only)"} for f in res.note.findings]
+        codes += [{"fact": ddb[m.drug_id].generic, "SNOMED CT": ddb[m.drug_id].snomed_code or "(text only)"} for m in res.note.medications]
+        st.dataframe(pd.DataFrame(codes), hide_index=True, width="stretch")
+        with st.expander("FHIR bundle (JSON)"):
+            st.json(res.fhir_bundle)
+        st.download_button("Download FHIR JSON", json.dumps(res.fhir_bundle, indent=2, ensure_ascii=False),
+                           file_name=f"{res.note.encounter_id}.fhir.json")
+        if st.session_state.get("saved") == key:
+            st.success("Saved to this patient's history.")
+        elif st.button("Confirm and save to patient history", type="primary", key=f"save{key}"):
+            get_scribe().memory.save(res.note)
+            st.session_state["saved"] = key
+            st.success("Saved to this patient's history.")
+
+
 st.title("🩺 Hinglish OPD scribe")
 st.caption("Research prototype: AI draft notes for clinician review. Synthetic data only; codes pending SNOMED CT India validation.")
 tab1, tab2 = st.tabs(["Scribe a consult", "Metric playground"])
@@ -97,41 +217,14 @@ with tab1:
     default = to_text(ex[choice]) if choice in ex else "P: Teen din se bukhar hai aur khansi bhi.\nD: Saans lene mein dikkat hai kya?\nP: Nahi ji.\nD: Kisi dawai se allergy?\nP: Haan, penicillin se.\nD: Temperature 101 hai. Viral fever lag raha hai. Dolo 650 din mein teen baar, teen din ke liye."
     text = st.text_area("Transcript (one turn per line: `D:` doctor, `P:` patient; Roman or Devanagari)", value=default, height=240)
     if st.button("Write the note", type="primary"):
-        scribe = get_scribe()
-        res = scribe.run(parse_transcript(text), pid, f"{pid}-{date}", date)
-        note = res.note
-        left, right = st.columns([3, 2])
-        with left:
-            st.markdown(res.markdown)
-        with right:
-            if note.safety_flags:
-                st.subheader("Safety flags")
-                for f in note.safety_flags:
-                    (st.error if f.severity == "critical" else st.warning if f.severity == "major" else st.info)(f"**{f.severity.upper()}**: {f.message}")
-            else:
-                st.success("No safety flags")
-            if res.reconciliation:
-                st.subheader("Since last visit")
-                st.json(res.reconciliation)
-        cdb, ddb = concepts(), drugs()
-        rows = [{"type": "diagnosis" if f.is_diagnosis else f.category, "concept": cdb[f.concept_id].preferred_term,
-                 "SNOMED CT": cdb[f.concept_id].snomed_code, "status": "present" if f.present else "denied",
-                 "duration (d)": f.duration_days, "evidence": f.evidence} for f in note.findings]
-        rows += [{"type": "allergy", "concept": cdb[a.concept_id].preferred_term, "SNOMED CT": cdb[a.concept_id].snomed_code,
-                  "status": "", "duration (d)": None, "evidence": a.evidence} for a in note.allergies]
-        rows += [{"type": "medication", "concept": f"{ddb[m.drug_id].generic} {m.dose_value or ''} {m.dose_unit or ''} {m.frequency or ''}".strip(),
-                  "SNOMED CT": ddb[m.drug_id].snomed_code or "(text only)", "status": f"course {m.duration_days:g} d" if m.duration_days else "",
-                  "duration (d)": None, "evidence": m.evidence} for m in note.medications]
-        st.subheader("Extracted facts, with codes and evidence")
-        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
-        try:
-            fhir.validate(res.fhir_bundle)
-            st.caption(f"✅ FHIR R4 document bundle validates ({len(res.fhir_bundle['entry'])} resources)")
-        except Exception as e:  # pragma: no cover
-            st.caption(f"⚠️ FHIR validation: {e}")
-        with st.expander("FHIR bundle (JSON)"):
-            st.json(res.fhir_bundle)
-        st.download_button("Download FHIR JSON", json.dumps(res.fhir_bundle, indent=2, ensure_ascii=False), file_name=f"{pid}-{date}.fhir.json")
+        res0 = get_scribe().run(parse_transcript(text), pid, f"{pid}-{date}", date, save=False)
+        st.session_state["draft"] = copy.deepcopy(res0.note)
+        st.session_state["draft_id"] = st.session_state.get("draft_id", 0) + 1
+        st.session_state.pop("saved", None)
+
+    if "draft" in st.session_state:
+        show_draft(st.session_state["draft"], st.session_state["draft_id"])
+
     with st.expander("Visits remembered this session"):
         mem = get_scribe().memory
         st.write([{"patient": r[0], "date": r[1]} for r in mem.visits()])

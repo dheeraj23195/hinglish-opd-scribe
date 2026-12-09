@@ -1,0 +1,57 @@
+# Roadmap to an end-semester product (v0.3 onwards)
+
+This roadmap comes from a critique of the mid-term prototype. The idea and the method were sound, but most numbers came from data we wrote ourselves, the vocabulary was tiny, the speech was one clean synthetic voice, and nothing had been checked by doctors.
+
+The three changes that matter most are:
+1. **test consults written by people outside the team;**
+2. **harm weights set by doctors;**
+3. **a much bigger drug list, used to give Whisper hints.**
+
+Status: ✅ done · 🔄 in progress · ⏳ needs people or access · 💡 later.
+The owner column follows the contribution split on the mid-term slides.
+
+## 1 · Trustworthy evaluation
+
+| Item | Status | Owner | Notes |
+|---|---|---|---|
+| Kit and converter for consults written by outsiders | ✅ | Adarsh | `docs/outside_consult_kit.md`, `scripts/import_outside_consults.py`. Unknown terms are reported as lexicon gaps, never dropped |
+| Collect at least 50 outside consults from at least 5 writers, then freeze in git | ⏳ | Adarsh, Musaf | Ask medical-student contacts; commit before running the scribe |
+| Doctors rate the 114 error items, then refit weights | ⏳ | Tanish, Musaf | `docs/clinician_rating_protocol.md`; at least 3 raters; report agreement |
+| Show that the note-level clinical error score agrees with doctors' harm ratings | ⏳ | Tanish | This becomes the headline validity result |
+
+## 2 · Vocabulary and safety
+
+| Item | Status | Owner | Notes |
+|---|---|---|---|
+| Drug list from 28 to 64 drugs (247 names): Indian brands and combination products with ingredients | ✅ | Sahaj | No regression on either held-out set; clashing brands removed (Rablet vs "tablet", Reactin vs "reaction") |
+| Duplicate-ingredient, two-NSAID and daily-dose-ceiling checks | ✅ | Rishita | Ingredient level, so Dolo + Sinarest counts as two sources of paracetamol; over 4 g a day is critical |
+| Check the 36 `pending` SNOMED codes against the SNOMED CT India release and India Drug Extension | ⏳ | Shivansh, Arnav | Needs the free NRCeS affiliate licence login |
+| Grow the concepts list (40 today) from the outside-consult lexicon gaps | ⏳ | Sahaj | Let real gaps decide what to add |
+| Pregnancy, renal and child-dose checks | 💡 | Rishita | Need age, weight and pregnancy fields in the note first |
+
+## 3 · Speech
+
+| Item | Status | Owner | Notes |
+|---|---|---|---|
+| Drug hints for Whisper, built only from the lexicon and a general prescribing order (no test sentences) | 🔄 | Prakhar | `scripts/asr_benchmark.py --drug-bias`; results in `results/v0.3/asr_eval.json` |
+| OPD-babble noise runs (10 and 5 dB) | ⏳ | Prakhar | Code exists; about 2 h of CPU per condition |
+| Compare Whisper large-v3, AI4Bharat Indic models and a commercial hi-IN API | ⏳ | Prakhar | Hugging Face is blocked in the cloud sandbox: download models on a laptop |
+| Speaker separation (diarisation), with its effect on note errors measured | 💡 | Prakhar, Arnav | Today we assume speaker turns are given |
+| Consented role-play recordings with real voices and noise | ⏳ | Musaf, all | `docs/roleplay_recording_protocol.md` (consent text in English and Hindi) |
+
+## 4 · Product
+
+| Item | Status | Owner | Notes |
+|---|---|---|---|
+| Editable draft: doctor fixes medicines, findings and allergies; safety reruns live; saved only after "Confirm" | ✅ | Dheeraj | `Scribe.finalize()`; nothing goes to history until confirmed |
+| Patient summary in Hindi and Roman Hinglish | ✅ | Dheeraj | `opdscribe.patient_summary`; restates the note only, no new advice |
+| Record audio in the app and transcribe it | 💡 | Dheeraj | `st.audio_input` + faster-whisper small; Streamlit Cloud CPU is slow |
+| Time-saved pilot with 3–5 doctors | ⏳ | Musaf, Dheeraj | Protocol in `docs/roleplay_recording_protocol.md` part B |
+| Send FHIR to the ABDM sandbox | 💡 | Arnav | Needs sandbox registration |
+| Redact names and phone numbers from transcripts | 💡 | Musaf | Port from Sahaj's parallel repo, with credit |
+
+## 5 · LLM extractor
+
+| Item | Status | Owner | Notes |
+|---|---|---|---|
+| Rules vs LLM vs hybrid on held-out v2 and the outside set, with an invented-fact rate | ⏳ | Rishita | Needs model API credentials set up by the team |

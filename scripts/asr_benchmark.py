@@ -65,17 +65,53 @@ def add_babble(x: np.ndarray, others: list[np.ndarray], snr_db: float, rng: np.r
     return (y / max(1.0, np.max(np.abs(y)))).astype(np.float32)
 
 
-def transcribe_all(model_dir: str, consults: list[dict], audio_dir: Path, snr: str, beam: int) -> dict[str, str]:
+# Spoken names ordered by how commonly they are prescribed in Indian primary care
+# (general knowledge, not derived from our consults). Anything not listed follows
+# in lexicon order; the list is cut to fit Whisper's short prompt window.
+COMMON_FIRST = ["Dolo", "Crocin", "Paracetamol", "Combiflam", "Azithral", "Azithromycin", "Augmentin", "Amoxicillin",
+                "Cetirizine", "Montair", "Pantoprazole", "Pan D", "Ondem", "Ondansetron", "Domperidone", "Metformin",
+                "Glycomet", "Telma", "Telmisartan", "Amlodipine", "Atorvastatin", "Cefixime", "Ciprofloxacin",
+                "Ofloxacin", "Metronidazole", "Sinarest", "Levocetirizine", "Ibuprofen", "Diclofenac", "Thyronorm",
+                "Salbutamol", "Asthalin", "ORS", "Doxycycline", "Nitrofurantoin", "Omeprazole", "Glimepiride",
+                "Losartan", "Rosuvastatin", "Meftal Spas", "Zerodol", "Albendazole", "Calpol", "Brufen", "Voveran"]
+
+
+def drug_hotwords(max_tokens: int = 200, tokenizer=None) -> str:
+    """Formulary hint for Whisper, built ONLY from the drug lexicon and a general
+    prescribing-frequency order (never from consult text), as a deployed scribe
+    would know its clinic's formulary. Trimmed to fit Whisper's prompt window
+    (faster-whisper keeps only the last ~223 prompt tokens)."""
+    sys.path.insert(0, str(ROOT / "src"))
+    from opdscribe.lexicon import drugs
+
+    known = {sf.lower() for d in drugs().values() for sf in d.surface_forms} | {d.generic.lower() for d in drugs().values()}
+    words = [w for w in COMMON_FIRST if w.lower() in known or w == "ORS"]
+    for d in drugs().values():
+        if not d.ingredients and d.generic not in words:
+            words.append(d.generic)
+    text = ", ".join(words)
+    if tokenizer is not None:
+        while len(tokenizer.encode(" " + text).ids) > max_tokens and words:
+            words.pop()
+            text = ", ".join(words)
+    return text
+
+
+def transcribe_all(model_dir: str, consults: list[dict], audio_dir: Path, snr: str, beam: int,
+                   bias: bool = False) -> dict[str, str]:
     from faster_whisper import WhisperModel
 
     name = Path(model_dir).name
-    cache_p = OUT / f"cache_{name}_{snr}.jsonl"
+    cache_p = OUT / f"cache_{name}_{snr}{'_drugbias' if bias else ''}.jsonl"
     cache = {}
     if cache_p.exists():
         for line in cache_p.read_text(encoding="utf-8").splitlines():
             d = json.loads(line)
             cache[d["id"]] = d["text"]
     model = WhisperModel(model_dir, device="cpu", compute_type="int8")
+    hot = drug_hotwords(tokenizer=model.hf_tokenizer) if bias else None
+    if hot:
+        print(f"  drug hint ({len(model.hf_tokenizer.encode(' ' + hot).ids)} tokens): {hot[:160]}...", flush=True)
     rng = np.random.default_rng(1234)
     all_ids = [f"{c['consult_id']}_{i:02d}" for c in consults for i in range(len(c["turns"]))]
     pool = [p for p in (find_clip(audio_dir, t) for t in all_ids[::7]) if p][:60]
@@ -96,7 +132,7 @@ def transcribe_all(model_dir: str, consults: list[dict], audio_dir: Path, snr: s
                     others = [pool_audio[k] for k in rng.choice(len(pool_audio), size=4, replace=len(pool_audio) < 4)]
                     x = add_babble(x, others, float(snr), rng)
                 segs, _ = model.transcribe(x, language="hi", beam_size=beam, condition_on_previous_text=False,
-                                           vad_filter=False, compression_ratio_threshold=2.4)
+                                           vad_filter=False, compression_ratio_threshold=2.4, hotwords=hot)
                 text = " ".join(s.text.strip() for s in segs).strip()
                 cache[tid] = text
                 fh.write(json.dumps({"id": tid, "text": text}, ensure_ascii=False) + "\n")
@@ -138,14 +174,17 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=40, help="max consults (held-out first)")
     ap.add_argument("--beam", type=int, default=5)
     ap.add_argument("--tag", default="", help="suffix for result files (e.g. heldout_v2)")
+    ap.add_argument("--drug-bias", action="store_true", help="give Whisper the formulary (lexicon drug names) as hotwords")
     a = ap.parse_args()
+    if a.drug_bias:
+        a.tag = "drugbias" + ("_" + a.tag if a.tag else "")
     OUT.mkdir(parents=True, exist_ok=True)
     consults = [json.loads(x) for f in a.consults for x in Path(f).read_text(encoding="utf-8").splitlines() if x.strip()]
     consults = consults[: a.limit]
     summary = {}
     for model_dir in a.model:
         for snr in a.snr:
-            hyp = transcribe_all(model_dir, consults, Path(a.audio_dir), snr, a.beam)
+            hyp = transcribe_all(model_dir, consults, Path(a.audio_dir), snr, a.beam, bias=a.drug_bias)
             res = evaluate(consults, hyp)
             key = f"{Path(model_dir).name}|{snr}" + (f"|{a.tag}" if a.tag else "")
             summary[key] = {k: v for k, v in res.items() if k != "per_consult"}
