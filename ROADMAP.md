@@ -23,7 +23,7 @@ The owner column follows the contribution split on the mid-term slides.
 
 | Item | Status | Owner | Notes |
 |---|---|---|---|
-| Drug list from 28 to 64 drugs (247 names): Indian brands and combination products with ingredients | ✅ | Sahaj | No regression on either held-out set; clashing brands removed (Rablet vs "tablet", Reactin vs "reaction") |
+| Drug list from 28 to 64 drugs (244 names): Indian brands and combination products with ingredients | ✅ | Sahaj | No regression on either held-out set; clashing brands removed (Rablet vs "tablet", Reactin vs "reaction") |
 | Duplicate-ingredient, two-NSAID and daily-dose-ceiling checks | ✅ | Rishita | Ingredient level, so Dolo + Sinarest counts as two sources of paracetamol; over 4 g a day is critical |
 | SNOMED drug and concept codes checked on public SNOMED browsers | ✅ | Shivansh, Arnav | Drugs 54/64 `verified-web` (10 combinations/ORS left uncoded on purpose); concepts 40/40 `verified-web`; fixed metformin (product code was used instead of substance). See docs/terminology.md |
 | Final check of all codes against the SNOMED CT India release and India Drug Extension | ⏳ | Shivansh, Arnav | Needs the free NRCeS affiliate licence login. Public-browser checks are done; this is the last step before clinical use |
@@ -49,7 +49,7 @@ The owner column follows the contribution split on the mid-term slides.
 | Record or upload audio in the app, transcribed with drug hints | ✅ experimental | Dheeraj | Works end to end (`FasterWhisperASR`, ffmpeg decode). Small models drift into English and merge speakers; medium is better but too slow on free hosting. Needs `faster-whisper` installed; off on the hosted demo |
 | Time-saved pilot with 3–5 doctors | ⏳ | Musaf, Dheeraj | Protocol in `docs/roleplay_recording_protocol.md` part B |
 | Send FHIR to the ABDM sandbox | 💡 | Arnav | Needs sandbox registration |
-| Redact names and phone numbers from transcripts | 💡 | Musaf | Port from Sahaj's parallel repo, with credit |
+| Redact names and phone numbers from transcripts | ✅ first version | Musaf | `opdscribe.redact`, on by default: names after "mera naam…"/"my name is…"/"मेरा नाम…" or in reply to "aapka naam?", Indian mobile numbers, 12-digit IDs, emails. Never removes a lexicon word; a no-op on all existing consults (tested). Compare with Sahaj's parallel version and credit it if merged. Addresses and names said mid-sentence are not caught yet |
 
 ## 5 · LLM extractor
 

@@ -1,12 +1,13 @@
 """End-to-end: audio/transcript -> structured note -> safety -> memory -> FHIR."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Optional
 
 from . import fhir, safety
 from .extract import extract
 from .memory import PatientMemory, reconcile
+from .redact import redact_turns
 from .render import to_markdown
 from .schema import ClinicalNote, Turn
 
@@ -17,12 +18,14 @@ class ScribeResult:
     fhir_bundle: dict
     markdown: str
     reconciliation: dict
+    redactions: list = field(default_factory=list)  # [(kind, original)] hidden before extraction
 
 
 class Scribe:
-    def __init__(self, memory: Optional[PatientMemory] = None, use_memory: bool = True, asr=None) -> None:
+    def __init__(self, memory: Optional[PatientMemory] = None, use_memory: bool = True, asr=None, redact: bool = True) -> None:
         self.memory = memory or PatientMemory()
         self.use_memory = use_memory
+        self.redact = redact  # strip names, phone numbers, ID numbers before extraction
         self.asr = asr  # any object with .transcribe(path) -> list[Turn]
 
     def run_audio(self, audio_path: str, patient_id: str, encounter_id: str, date: str) -> ScribeResult:
@@ -31,8 +34,12 @@ class Scribe:
         return self.run(self.asr.transcribe(audio_path), patient_id, encounter_id, date)
 
     def run(self, turns: list[Turn], patient_id: str, encounter_id: str, date: str, save: bool = True) -> ScribeResult:
+        hidden: list = []
+        if self.redact:
+            turns, hidden = redact_turns(turns)
         note = extract(turns, patient_id, encounter_id, date)
         res = self.finalize(note)
+        res.redactions = hidden
         if save:
             self.memory.save(res.note)
         return res

@@ -86,6 +86,7 @@ Method notes: normaliser changes were guided only by the synthetic (dev) transcr
 | `src/opdscribe/extract.py` | rule-based fact extraction with negation, Q→A linking, roles |
 | `src/opdscribe/safety.py` | allergy conflicts, antibiotic-for-viral, NSAID-in-dengue, Watch antibiotics; v0.3: duplicate ingredients, two NSAIDs, daily-dose ceilings |
 | `src/opdscribe/patient_summary.py` | v0.3: medicine summary for the patient in Hindi and Roman Hinglish |
+| `src/opdscribe/redact.py` | v0.3: hides names, phone and ID numbers, emails before extraction (on by default) |
 | `src/opdscribe/memory.py` | SQLite longitudinal store, prior context, medication reconciliation |
 | `src/opdscribe/fhir.py` | FHIR R4 document Bundle (OPConsultRecord-style) |
 | `src/opdscribe/metrics/` | WER, CS-WER, concept-level clinical error score |

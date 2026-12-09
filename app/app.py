@@ -261,7 +261,14 @@ with tab1:
         res0 = get_scribe().run(parse_transcript(text), pid, f"{pid}-{date}", date, save=False)
         st.session_state["draft"] = copy.deepcopy(res0.note)
         st.session_state["draft_id"] = st.session_state.get("draft_id", 0) + 1
+        st.session_state["hidden"] = [k for k, _ in res0.redactions]
         st.session_state.pop("saved", None)
+
+    if st.session_state.get("hidden"):
+        from collections import Counter
+        kinds = {"NAME": "name", "PHONE": "phone number", "ID": "ID number", "EMAIL": "email"}
+        parts = [f"{n} {kinds.get(k, k.lower())}{'s' if n > 1 else ''}" for k, n in Counter(st.session_state["hidden"]).items()]
+        st.info("🔒 Hidden before writing the note: " + ", ".join(parts) + ". They are not stored in the note, FHIR or history.")
 
     if "draft" in st.session_state:
         show_draft(st.session_state["draft"], st.session_state["draft_id"])
