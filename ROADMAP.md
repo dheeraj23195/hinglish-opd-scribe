@@ -45,7 +45,7 @@ The owner column follows the contribution split on the mid-term slides.
 |---|---|---|---|
 | Editable draft: doctor fixes medicines, findings and allergies; safety reruns live; saved only after "Confirm" | ✅ | Dheeraj | `Scribe.finalize()`; nothing goes to history until confirmed |
 | Patient summary in Hindi and Roman Hinglish | ✅ | Dheeraj | `opdscribe.patient_summary`; restates the note only, no new advice |
-| Record audio in the app and transcribe it | 💡 | Dheeraj | `st.audio_input` + faster-whisper small; Streamlit Cloud CPU is slow |
+| Record or upload audio in the app, transcribed with drug hints | ✅ experimental | Dheeraj | Works end to end (`FasterWhisperASR`, ffmpeg decode). Small models drift into English and merge speakers; medium is better but too slow on free hosting. Needs `faster-whisper` installed; off on the hosted demo |
 | Time-saved pilot with 3–5 doctors | ⏳ | Musaf, Dheeraj | Protocol in `docs/roleplay_recording_protocol.md` part B |
 | Send FHIR to the ABDM sandbox | 💡 | Arnav | Needs sandbox registration |
 | Redact names and phone numbers from transcripts | 💡 | Musaf | Port from Sahaj's parallel repo, with credit |

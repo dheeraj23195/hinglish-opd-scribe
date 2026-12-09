@@ -204,6 +204,42 @@ def show_draft(note, key: int) -> None:
             st.success("Saved to this patient's history.")
 
 
+
+@st.cache_resource
+def get_asr():
+    import os
+
+    from opdscribe.asr import FasterWhisperASR
+
+    return FasterWhisperASR(os.environ.get("OPD_WHISPER_MODEL", "small"), drug_hints=True)
+
+
+def audio_panel() -> None:
+    """Record in the browser or upload a file; Whisper (with drug-name hints) fills the transcript box.
+    Speakers are guessed from pauses, so check the D:/P: labels before writing the note."""
+    try:
+        import faster_whisper  # noqa: F401
+    except ImportError:
+        st.info("Speech-to-text is not installed on this server. Locally: `pip install faster-whisper`, then reload. "
+                "Set OPD_WHISPER_MODEL to a model name or folder (default: small).")
+        return
+    st.caption("Whisper runs on this server's CPU, so a 2-minute consult can take a few minutes. "
+               "Speakers are guessed from pauses: check the labels before writing the note.")
+    rec = st.audio_input("Record") if hasattr(st, "audio_input") else None
+    up = st.file_uploader("…or upload audio", type=["wav", "mp3", "m4a", "ogg", "webm", "flac"])
+    src = rec or up
+    if src is not None and st.button("Transcribe"):
+        with st.spinner("Transcribing…"):
+            turns = get_asr().transcribe(src)
+        st.session_state["audio_text"] = "\n".join(f"{t.speaker}: {t.text}" for t in turns)
+        st.session_state["audio_n"] = st.session_state.get("audio_n", 0) + 1
+        st.rerun()
+    if st.session_state.get("audio_text") and st.button("Clear audio transcript"):
+        st.session_state.pop("audio_text")
+        st.session_state["audio_n"] = st.session_state.get("audio_n", 0) + 1
+        st.rerun()
+
+
 st.title("🩺 Hinglish OPD scribe")
 st.caption("Research prototype: AI draft notes for clinician review. Synthetic data only; codes pending SNOMED CT India validation.")
 tab1, tab2 = st.tabs(["Scribe a consult", "Metric playground"])
@@ -215,7 +251,12 @@ with tab1:
     pid = c2.text_input("Patient ID (pseudonym)", value=ex[choice]["patient_id"] if choice in ex else "DEMO-1")
     date = c3.text_input("Visit date", value=ex[choice]["date"] if choice in ex else "2026-11-16")
     default = to_text(ex[choice]) if choice in ex else "P: Teen din se bukhar hai aur khansi bhi.\nD: Saans lene mein dikkat hai kya?\nP: Nahi ji.\nD: Kisi dawai se allergy?\nP: Haan, penicillin se.\nD: Temperature 101 hai. Viral fever lag raha hai. Dolo 650 din mein teen baar, teen din ke liye."
-    text = st.text_area("Transcript (one turn per line: `D:` doctor, `P:` patient; Roman or Devanagari)", value=default, height=240)
+    with st.expander("🎙️ Record or upload the consult instead (experimental)"):
+        audio_panel()
+    if st.session_state.get("audio_text"):
+        default = st.session_state["audio_text"]
+    text = st.text_area("Transcript (one turn per line: `D:` doctor, `P:` patient; Roman or Devanagari)", value=default,
+                        height=240, key=f"tx{st.session_state.get('audio_n', 0)}-{choice}")
     if st.button("Write the note", type="primary"):
         res0 = get_scribe().run(parse_transcript(text), pid, f"{pid}-{date}", date, save=False)
         st.session_state["draft"] = copy.deepcopy(res0.note)

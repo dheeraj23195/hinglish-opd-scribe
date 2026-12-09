@@ -30,20 +30,47 @@ class FasterWhisperASR:
     need a separate diariser (e.g. pyannote); without one, segments
     alternate speakers on long pauses as a crude fallback."""
 
-    def __init__(self, model_size: str = "small", device: str = "cpu", pause_s: float = 1.2) -> None:
+    def __init__(self, model_size: str = "small", device: str = "cpu", pause_s: float = 1.2,
+                 drug_hints: bool = True) -> None:
         from faster_whisper import WhisperModel  # optional dependency
+
+        from .hints import drug_hotwords
 
         self.model = WhisperModel(model_size, device=device, compute_type="int8")
         self.pause_s = pause_s
+        self.hotwords = drug_hotwords(tokenizer=self.model.hf_tokenizer) if drug_hints else None
 
-    def transcribe(self, path: str) -> list[Turn]:
-        segments, _ = self.model.transcribe(path, language="hi", vad_filter=True)
+    @staticmethod
+    def _decode(path):
+        """16 kHz mono float32 via ffmpeg (sidesteps PyAV version clashes); else let Whisper decode."""
+        import shutil
+        import subprocess
+
+        import numpy as np
+
+        if shutil.which("ffmpeg") is None:
+            return path
+        data = path.read() if hasattr(path, "read") else Path(path).read_bytes()
+        out = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "pipe:0", "-f", "f32le", "-ac", "1", "-ar", "16000", "pipe:1"],
+                             input=data, capture_output=True, check=True).stdout
+        return np.frombuffer(out, dtype=np.float32)
+
+    def transcribe(self, path) -> list[Turn]:
+        """`path` may be a file path or a file-like object (e.g. a Streamlit upload)."""
+        segments, _ = self.model.transcribe(self._decode(path), language="hi", vad_filter=True, hotwords=self.hotwords,
+                                            condition_on_previous_text=False)
         turns: list[Turn] = []
         spk, last_end = 0, 0.0
         for s in segments:
+            text = s.text.strip()
+            if not text:
+                continue
             if turns and s.start - last_end > self.pause_s:
                 spk = 1 - spk
-            turns.append(Turn(f"spk_{spk}", s.text.strip(), s.start, s.end))
+            if turns and turns[-1].speaker == f"spk_{spk}":  # same speaker: one turn
+                turns[-1] = Turn(turns[-1].speaker, f"{turns[-1].text} {text}", turns[-1].start, s.end)
+            else:
+                turns.append(Turn(f"spk_{spk}", text, s.start, s.end))
             last_end = s.end
         return turns
 

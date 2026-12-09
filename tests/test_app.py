@@ -34,7 +34,7 @@ def test_heldout_example_keeps_speaker_labels_and_flags_antibiotic():
 
     src = (root / "app" / "app.py").read_text(encoding="utf-8")
     ns: dict = {}
-    exec(src[src.index("def parse_transcript"): src.index("st.title")], {"Turn": Turn, "json": json}, ns)
+    exec(src[src.index("def parse_transcript"): src.index("\nFREQS = ")], {"Turn": Turn, "json": json}, ns)
     c = next(json.loads(l) for l in (root / "data/heldout/heldout.jsonl").read_text(encoding="utf-8").splitlines() if '"H05"' in l)
     text = ns["to_text"](c)
     assert "spk_1:" in text
