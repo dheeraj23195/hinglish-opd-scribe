@@ -178,6 +178,11 @@ def _med_attrs(toks: list[str], start: int, stop: int) -> dict:
     win = [t for t in toks[start:stop] if t not in DISFLUENCIES]
     s = " ".join(win)
     out: dict = {}
+    # "120 mg/5 ml syrup 10 ml": the first pair is the syrup's strength, the dose is the later "10 ml"
+    conc = re.compile(r"\b\d+(?:\.\d+)?\s*mg\s*(?:/|per|in)?\s*\d+(?:\.\d+)?\s*ml\b")
+    rest = conc.sub(" ", s)
+    if rest != s and re.search(r"\b\d+(?:\.\d+)?\s*ml\b", rest):
+        s = rest
     m = re.search(r"\b(\d+(?:\.\d+)?)\s*(mg|ml|mcg|g)\b", s)
     if m:
         out["dose_value"], out["dose_unit"] = float(m.group(1)), m.group(2)

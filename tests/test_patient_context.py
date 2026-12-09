@@ -99,3 +99,12 @@ def test_child_syrup_strength_from_brand_number():
     assert ("child_syrup_strength_unknown", "minor") in kinds(unknown)
     ok = run(kid, ("doctor", "Calpol 250 syrup 4 ml din mein teen baar"))  # 200 mg = 13 mg/kg, 40 mg/kg/day
     assert not {k for k, _ in kinds(ok)} & {"child_dose_per_kg", "child_daily_per_kg", "child_syrup_strength_unknown"}
+
+
+def test_syrup_strength_said_before_volume():
+    from opdscribe.extract import extract
+
+    m = extract([T("doctor", "Crocin 120 mg/5 ml syrup 10 ml TDS")]).medications[0]
+    assert (m.dose_value, m.dose_unit) == (10.0, "ml")
+    r = run(("attendant", "4 saal ka bachcha hai, wajan 15 kilo"), ("doctor", "Crocin 120 mg/5 ml syrup 10 ml TDS"))
+    assert ("child_dose_per_kg", "major") in kinds(r)  # 240 mg = 16 mg/kg
