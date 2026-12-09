@@ -57,8 +57,16 @@ class FasterWhisperASR:
 
     def transcribe(self, path) -> list[Turn]:
         """`path` may be a file path or a file-like object (e.g. a Streamlit upload)."""
-        segments, _ = self.model.transcribe(self._decode(path), language="hi", vad_filter=True, hotwords=self.hotwords,
-                                            condition_on_previous_text=False)
+        from .hints import collapsed
+
+        audio = self._decode(path)
+        segments = list(self.model.transcribe(audio, language="hi", vad_filter=True, hotwords=self.hotwords,
+                                              condition_on_previous_text=False)[0])
+        if self.hotwords:  # hint-induced collapse check, then fall back to plain decoding
+            speech = sum(s.end - s.start for s in segments)
+            if collapsed(" ".join(s.text for s in segments), max(speech, 0.0)) or not segments:
+                segments = list(self.model.transcribe(audio, language="hi", vad_filter=True,
+                                                      condition_on_previous_text=False)[0])
         turns: list[Turn] = []
         spk, last_end = 0, 0.0
         for s in segments:

@@ -183,3 +183,11 @@ def test_no_new_drug_false_hits_in_consults():
                     if x.ref_id not in gold and surface not in known:
                         bad.add((c["consult_id"], surface, x.ref_id))
     assert not bad, bad
+
+
+def test_hint_collapse_rule():
+    from opdscribe.asr.hints import collapsed
+    assert collapsed("And", 11.8)                                   # whole prescription lost
+    assert collapsed("Seek hai, sectron nahi denge.", 12.3)
+    assert not collapsed("Croak Thora Red Hai, Ye Viral Auti Hai, Antibiotic Ki Zaroorat Nahi, Cetirizine 10 mg", 12.4)
+    assert not collapsed("Clasizocam", 1.2)                          # short clips are never judged

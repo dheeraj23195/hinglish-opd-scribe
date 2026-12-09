@@ -30,3 +30,16 @@ def drug_hotwords(max_tokens: int = 200, tokenizer=None) -> str:
             words.pop()
             text = ", ".join(words)
     return text
+
+
+# Hints sometimes make Whisper collapse a long turn into a word or two ("And"),
+# deleting the whole prescription. A hinted transcript far too short for its
+# audio is treated as collapsed and redone without hints. The cut-off sits below
+# the 1st percentile (5.5 chars/s) of *unhinted* transcripts of >= 3 s clips in
+# held-out v1 + synthetic; fixed before held-out v2 was transcribed with hints.
+COLLAPSE_MIN_SECONDS = 3.0
+COLLAPSE_CHARS_PER_S = 5.0
+
+
+def collapsed(text: str, seconds: float) -> bool:
+    return seconds >= COLLAPSE_MIN_SECONDS and len(text.replace(" ", "")) / seconds < COLLAPSE_CHARS_PER_S
