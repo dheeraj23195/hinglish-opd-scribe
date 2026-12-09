@@ -1,65 +1,65 @@
 drug_id	generic	snomed_substance_code	drug_class	is_antibiotic	aware_group	surface_forms	code_status	ingredients	max_daily_mg
-paracetamol	Paracetamol	387517004	analgesic	0		paracetamol|pcm|crocin|dolo|calpol|acetaminophen|pacimol|p 650|paracip|crocin advance|calpol 650	recalled		4000
-ibuprofen	Ibuprofen	387207008	nsaid	0		ibuprofen|brufen|ibugesic	recalled		2400
-diclofenac	Diclofenac	7034005	nsaid	0		diclofenac|voveran|dynapar	recalled		150
+paracetamol	Paracetamol	387517004	analgesic	0		paracetamol|pcm|crocin|dolo|calpol|acetaminophen|pacimol|p 650|paracip|crocin advance|calpol 650	verified-web		4000
+ibuprofen	Ibuprofen	387207008	nsaid	0		ibuprofen|brufen|ibugesic	verified-web		2400
+diclofenac	Diclofenac	7034005	nsaid	0		diclofenac|voveran|dynapar	verified-web		150
 aspirin	Aspirin	387458008	nsaid	0		aspirin|disprin|ecosprin|loprin	recalled		
-cetirizine	Cetirizine	372523007	antihistamine	0		cetirizine|cetzine|okacet|alerid|zyrtec	recalled		10
-montelukast	Montelukast	373728005	leukotriene_antagonist	0		montelukast|montair|montek|romilast	recalled		10
+cetirizine	Cetirizine	372523007	antihistamine	0		cetirizine|cetzine|okacet|alerid|zyrtec	verified-web		10
+montelukast	Montelukast	373728005	leukotriene_antagonist	0		montelukast|montair|montek|romilast	verified-web		10
 amoxicillin	Amoxicillin	372687004	penicillin	1	Access	amoxicillin|amoxycillin|novamox|mox|amoxil|mox 500	recalled		3000
 amoxiclav	Amoxicillin + clavulanate		penicillin	1	Access	augmentin|amoxyclav|amoxiclav|clavam|moxikind cv|mox cv	unverified	amoxicillin:500|clavulanate:125	
-azithromycin	Azithromycin	387531004	macrolide	1	Watch	azithromycin|azithral|azee|zithromax|azax|aziwok	recalled		500
+azithromycin	Azithromycin	387531004	macrolide	1	Watch	azithromycin|azithral|azee|zithromax|azax|aziwok	verified-web		500
 ciprofloxacin	Ciprofloxacin	372840008	fluoroquinolone	1	Watch	ciprofloxacin|ciplox|cifran|ciprobid	recalled		1500
-cefixime	Cefixime		cephalosporin	1	Watch	cefixime|zifi|taxim o|mahacef|cefix	unverified		400
+cefixime	Cefixime	387536009	cephalosporin	1	Watch	cefixime|zifi|taxim o|mahacef|cefix	verified-web		400
 doxycycline	Doxycycline	372478003	tetracycline	1	Access	doxycycline|doxy|doxt|doxy 1|microdox	recalled		200
-metronidazole	Metronidazole	372602008	nitroimidazole	1	Access	metronidazole|metrogyl|flagyl|metron	recalled		2000
-nitrofurantoin	Nitrofurantoin		nitrofuran	1	Access	nitrofurantoin|niftran|furadantin|martifur	unverified		400
+metronidazole	Metronidazole	372602008	nitroimidazole	1	Access	metronidazole|metrogyl|flagyl|metron	verified-web		2000
+nitrofurantoin	Nitrofurantoin	373543005	nitrofuran	1	Access	nitrofurantoin|niftran|furadantin|martifur	verified-web		400
 cotrimoxazole	Co-trimoxazole		sulfonamide	1	Access	cotrimoxazole|septran|bactrim|ciplin	unverified		
 ondansetron	Ondansetron	372487007	antiemetic	0		ondansetron|ondem|emeset|vomikind|zofer	recalled		24
-domperidone	Domperidone	387181004	antiemetic	0		domperidone|domstal|vomistop|domperi	recalled		30
-pantoprazole	Pantoprazole	395821003	ppi	0		pantoprazole|pantocid|pan 40|pantop|pantodac	recalled		80
+domperidone	Domperidone	387181004	antiemetic	0		domperidone|domstal|vomistop|domperi	verified-web		30
+pantoprazole	Pantoprazole	395821003	ppi	0		pantoprazole|pantocid|pan 40|pantop|pantodac	verified-web		80
 omeprazole	Omeprazole	387137007	ppi	0		omeprazole|omez|ocid	recalled		40
 ors	Oral rehydration salts		rehydration	0		ors|electral|enerzal|ors powder	unverified		
-metformin	Metformin	109081006	biguanide	0		metformin|glycomet|glyciphage|gluconorm|obimet	recalled		2550
-glimepiride	Glimepiride	386966003	sulfonylurea	0		glimepiride|amaryl|glimestar|glimy	recalled		8
-amlodipine	Amlodipine	386864001	ccb	0		amlodipine|amlokind|amlong|stamlo|amlopres|amlodac	recalled		10
-telmisartan	Telmisartan	387069000	arb	0		telmisartan|telma|telmikind|telsartan|telvas	recalled		80
+metformin	Metformin	372567009	biguanide	0		metformin|glycomet|glyciphage|gluconorm|obimet	verified-web		2550
+glimepiride	Glimepiride	386966003	sulfonylurea	0		glimepiride|amaryl|glimestar|glimy	verified-web		8
+amlodipine	Amlodipine	386864001	ccb	0		amlodipine|amlokind|amlong|stamlo|amlopres|amlodac	verified-web		10
+telmisartan	Telmisartan	387069000	arb	0		telmisartan|telma|telmikind|telsartan|telvas	verified-web		80
 losartan	Losartan	373567002	arb	0		losartan|losar|repace|losacar|covance	recalled		100
-atorvastatin	Atorvastatin	373444002	statin	0		atorvastatin|atorva|storvas|lipitor|tonact|aztor	recalled		80
-levothyroxine	Levothyroxine		thyroid_hormone	0		levothyroxine|thyronorm|eltroxin|thyrox|lethyrox	unverified		
+atorvastatin	Atorvastatin	373444002	statin	0		atorvastatin|atorva|storvas|lipitor|tonact|aztor	verified-web		80
+levothyroxine	Levothyroxine	710809001	thyroid_hormone	0		levothyroxine|thyronorm|eltroxin|thyrox|lethyrox	verified-web		
 salbutamol	Salbutamol	372897005	saba	0		salbutamol|asthalin|albuterol|ventolin	recalled		
-levocetirizine	Levocetirizine		antihistamine	0		levocetirizine|levocet|xyzal|teczine|levorid	pending		5
-fexofenadine	Fexofenadine		antihistamine	0		fexofenadine|allegra|fexova	pending		180
-chlorpheniramine	Chlorphenamine		antihistamine	0		chlorpheniramine|chlorphenamine|cpm|piriton	pending		24
-phenylephrine	Phenylephrine		decongestant	0		phenylephrine	pending		60
-mefenamic_acid	Mefenamic acid		nsaid	0		mefenamic acid|mefenamic|meftal|ponstan	pending		1500
-aceclofenac	Aceclofenac		nsaid	0		aceclofenac|zerodol|hifenac|acenac	pending		200
-dicyclomine	Dicyclomine		antispasmodic	0		dicyclomine|dicycloverine	pending		160
-famotidine	Famotidine		h2_blocker	0		famotidine|famocid|topcid	pending		80
-rabeprazole	Rabeprazole		ppi	0		rabeprazole|razo|rabicip	pending		40
-esomeprazole	Esomeprazole		ppi	0		esomeprazole|nexpro|esoz|nexium	pending		80
-levofloxacin	Levofloxacin		fluoroquinolone	1	Watch	levofloxacin|levoflox|glevo|levomac	pending		750
-ofloxacin	Ofloxacin		fluoroquinolone	1	Watch	ofloxacin|zanocin|oflox	pending		800
-norfloxacin	Norfloxacin		fluoroquinolone	1	Watch	norfloxacin|norflox	pending		800
-cefuroxime	Cefuroxime		cephalosporin	1	Watch	cefuroxime|ceftum|zocef|altacef	pending		1000
-cefpodoxime	Cefpodoxime		cephalosporin	1	Watch	cefpodoxime|cepodem|monocef o	pending		400
-albendazole	Albendazole		anthelmintic	0		albendazole|zentel|bandy	pending		800
-hydrochlorothiazide	Hydrochlorothiazide		thiazide	0		hydrochlorothiazide|hctz	pending		50
-metoprolol	Metoprolol		beta_blocker	0		metoprolol|metolar|met xl|betaloc	pending		400
-atenolol	Atenolol		beta_blocker	0		atenolol|aten|tenormin	pending		100
-rosuvastatin	Rosuvastatin		statin	0		rosuvastatin|rosuvas|crestor|rozavel	pending		40
-sitagliptin	Sitagliptin		dpp4_inhibitor	0		sitagliptin|januvia|istavel	pending		100
-clopidogrel	Clopidogrel		antiplatelet	0		clopidogrel|clopilet|plavix|deplatt	pending		75
-prednisolone	Prednisolone		corticosteroid	0		prednisolone|wysolone|omnacortil	pending		
-tramadol	Tramadol		opioid	0		tramadol|tramazac|contramal	pending		400
-ambroxol	Ambroxol		mucolytic	0		ambroxol|ambrodil	pending		120
-clavulanate	Clavulanic acid		beta_lactamase_inhibitor	0		clavulanic acid|clavulanate	pending		
+levocetirizine	Levocetirizine	421889003	antihistamine	0		levocetirizine|levocet|xyzal|teczine|levorid	verified-web		5
+fexofenadine	Fexofenadine	372522002	antihistamine	0		fexofenadine|allegra|fexova	verified-web		180
+chlorpheniramine	Chlorphenamine	372914003	antihistamine	0		chlorpheniramine|chlorphenamine|cpm|piriton	verified-web		24
+phenylephrine	Phenylephrine	372771005	decongestant	0		phenylephrine	verified-web		60
+mefenamic_acid	Mefenamic acid	387185008	nsaid	0		mefenamic acid|mefenamic|meftal|ponstan	verified-web		1500
+aceclofenac	Aceclofenac	391703003	nsaid	0		aceclofenac|zerodol|hifenac|acenac	verified-web		200
+dicyclomine	Dicyclomine	372732007	antispasmodic	0		dicyclomine|dicycloverine	verified-web		160
+famotidine	Famotidine	387211002	h2_blocker	0		famotidine|famocid|topcid	verified-web		80
+rabeprazole	Rabeprazole	422225001	ppi	0		rabeprazole|razo|rabicip	verified-web		40
+esomeprazole	Esomeprazole	396047003	ppi	0		esomeprazole|nexpro|esoz|nexium	verified-web		80
+levofloxacin	Levofloxacin	387552007	fluoroquinolone	1	Watch	levofloxacin|levoflox|glevo|levomac	verified-web		750
+ofloxacin	Ofloxacin	387551000	fluoroquinolone	1	Watch	ofloxacin|zanocin|oflox	verified-web		800
+norfloxacin	Norfloxacin	387271008	fluoroquinolone	1	Watch	norfloxacin|norflox	verified-web		800
+cefuroxime	Cefuroxime	372833007	cephalosporin	1	Watch	cefuroxime|ceftum|zocef|altacef	verified-web		1000
+cefpodoxime	Cefpodoxime	387534007	cephalosporin	1	Watch	cefpodoxime|cepodem|monocef o	verified-web		400
+albendazole	Albendazole	387558006	anthelmintic	0		albendazole|zentel|bandy	verified-web		800
+hydrochlorothiazide	Hydrochlorothiazide	387525002	thiazide	0		hydrochlorothiazide|hctz	verified-web		50
+metoprolol	Metoprolol	372826007	beta_blocker	0		metoprolol|metolar|met xl|betaloc	verified-web		400
+atenolol	Atenolol	387506000	beta_blocker	0		atenolol|aten|tenormin	verified-web		100
+rosuvastatin	Rosuvastatin	700067006	statin	0		rosuvastatin|rosuvas|crestor|rozavel	verified-web		40
+sitagliptin	Sitagliptin	423307000	dpp4_inhibitor	0		sitagliptin|januvia|istavel	verified-web		100
+clopidogrel	Clopidogrel	386952008	antiplatelet	0		clopidogrel|clopilet|plavix|deplatt	verified-web		75
+prednisolone	Prednisolone	116601002	corticosteroid	0		prednisolone|wysolone|omnacortil	verified-web		
+tramadol	Tramadol	386858008	opioid	0		tramadol|tramazac|contramal	verified-web		400
+ambroxol	Ambroxol	698024002	mucolytic	0		ambroxol|ambrodil	verified-web		120
+clavulanate	Clavulanic acid	395939008	beta_lactamase_inhibitor	0		clavulanic acid|clavulanate	verified-web		
 combiflam	Ibuprofen + paracetamol		nsaid	0		combiflam|ibuprofen paracetamol	pending	ibuprofen:400|paracetamol:325	
 zerodol_p	Aceclofenac + paracetamol		nsaid	0		zerodol p|hifenac p|aceclofenac paracetamol	pending	aceclofenac:100|paracetamol:325	
 meftal_spas	Mefenamic acid + dicyclomine		nsaid	0		meftal spas|meftalspas|mefspas	pending	mefenamic_acid:250|dicyclomine:10	
 sinarest	Paracetamol + phenylephrine + chlorphenamine		cold_combination	0		sinarest|sinarest tablet	pending	paracetamol:500|phenylephrine:10|chlorpheniramine:2	
 ultracet	Tramadol + paracetamol		opioid	0		ultracet|tramadol paracetamol	pending	tramadol:37.5|paracetamol:325	
-pan_d	Pantoprazole + domperidone		ppi	0		pan d|pantocid d|pantop d|pantoprazole domperidone	pending	pantoprazole:40|domperidone:30	
-montair_lc	Montelukast + levocetirizine		leukotriene_antagonist	0		montair lc|montek lc|montelukast levocetirizine	pending	montelukast:10|levocetirizine:5	
+pan_d	Pantoprazole + domperidone	1177132002	ppi	0		pan d|pantocid d|pantop d|pantoprazole domperidone	verified-web	pantoprazole:40|domperidone:30	
+montair_lc	Montelukast + levocetirizine	1231364002	leukotriene_antagonist	0		montair lc|montek lc|montelukast levocetirizine	verified-web	montelukast:10|levocetirizine:5	
 telma_am	Telmisartan + amlodipine		arb	0		telma am|telmikind am|telmisartan amlodipine	pending	telmisartan:40|amlodipine:5	
-telma_h	Telmisartan + hydrochlorothiazide		arb	0		telma h|telmikind h	pending	telmisartan:40|hydrochlorothiazide:12.5	
+telma_h	Telmisartan + hydrochlorothiazide	776239008	arb	0		telma h|telmikind h	verified-web	telmisartan:40|hydrochlorothiazide:12.5	
 glycomet_gp	Glimepiride + metformin		biguanide	0		glycomet gp|gluconorm g|glimepiride metformin	pending	glimepiride:|metformin:500	

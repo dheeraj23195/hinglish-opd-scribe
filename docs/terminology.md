@@ -33,6 +33,13 @@ record instead of silently disappearing.
 
 `drugs.tsv` now has 64 drugs and 247 surface forms: common Indian brands and combination products. Combinations list their ingredients and per-tablet strengths in the `ingredients` column (e.g. `ibuprofen:400|paracetamol:325` for Combiflam). `max_daily_mg` holds the usual adult maximum per day, used only to prompt a review.
 
-The 36 new rows have **no SNOMED code** (`code_status = pending`). FHIR then carries the medicine as text only, until each is checked against the SNOMED CT India release and India Drug Extension. We deliberately did not type in codes from memory.
+**Drug codes checked on the web (Dec 2026).** 46 of the 64 drugs now have `code_status = verified-web`. Each substance code was read from the "Has active ingredient" attribute on findacode.com's SNOMED CT pages (International and US editions), and NHS dm+d was used as a cross-check where available. The batch:
+- **26 new single-ingredient drugs:** all now coded.
+- **3 combinations** (Pan-D, Montair-LC, Telma-H): coded with SNOMED's "*X and Y* only product" medicinal-product codes.
+- **3 mid-term gaps filled:** cefixime, nitrofurantoin and levothyroxine.
+- **13 mid-term codes confirmed unchanged.**
+- **1 mid-term error fixed:** metformin was 109081006, which is "Metformin-containing *product*"; the substance is 372567009.
+
+**Still uncoded:** 10 entries, mostly combinations with no exact "only product" concept (Combiflam, Sinarest and others), plus ORS. **Still `recalled`, not yet checked:** 8 mid-term codes (aspirin, amoxicillin, ciprofloxacin, doxycycline, ondansetron, omeprazole, losartan, salbutamol). These sources are not the SNOMED CT India release: a final check against that release and the India Drug Extension is still needed before clinical use. We deliberately did not type codes in from memory.
 
 Brand names that clashed with everyday words were removed after a false-hit scan over all consults: Rablet matched "tablet", Reactin matched "reaction", and Mucolite matched "ji machlata". Rerun that scan (see `tests/`) whenever names are added.
