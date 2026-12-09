@@ -41,3 +41,20 @@ def test_heldout_example_keeps_speaker_labels_and_flags_antibiotic():
     note = Scribe().run(ns["parse_transcript"](text), "H05", "H05", c["date"], save=False).note
     assert "antibiotic_for_viral" in {f.kind for f in note.safety_flags}
     assert any(f.concept_id == "cough" and not f.present for f in note.findings)
+
+
+def test_app_draft_is_not_saved_until_doctor_confirms():
+    """v0.3 flow: Write -> editable draft + Hindi/Hinglish summary -> explicit confirm."""
+    at = st_testing.AppTest.from_file(APP, default_timeout=60).run()
+    write = next(b for b in at.button if b.label == "Write the note")
+    write.click().run()
+    assert not at.exception
+    assert any(s.value == "Review the draft" for s in at.subheader)
+    hindi = next(t for t in at.tabs if t.label == "हिंदी")
+    assert any(any("\u0900" <= ch <= "\u097f" for ch in m.value) for m in hindi.markdown)  # Devanagari summary
+    assert "saved" not in at.session_state  # nothing saved before the doctor confirms
+    save = next(b for b in at.button if b.label == "Confirm and save to patient history")
+    save.click().run()
+    assert not at.exception
+    assert "saved" in at.session_state
+    assert any("Saved to this patient's history." in s.value for s in at.success)
