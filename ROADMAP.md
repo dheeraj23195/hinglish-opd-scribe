@@ -36,7 +36,8 @@ The owner column follows the contribution split on the mid-term slides.
 
 | Item | Status | Owner | Notes |
 |---|---|---|---|
-| Drug hints for Whisper, built only from the lexicon and a general prescribing order (no test sentences) | 🔄 | Prakhar | `scripts/asr_benchmark.py --drug-bias`; results in `results/v0.3/asr_eval.json` |
+| Drug hints for Whisper, built only from the lexicon and a general prescribing order (no test sentences) | ✅ | Prakhar | Critical errors −35% on 16 consults (p = 0.03); −21% on held-out v2 (not significant). Hints sometimes make Whisper output garbage; see README v0.3 |
+| Confirm "fallback 2" and the past-visit extractor fix on new audio | ⏳ | Prakhar | Both were designed after seeing v2, so they need outside consults or role-play recordings to test |
 | OPD-babble noise runs (10 and 5 dB) | ⏳ | Prakhar | Code exists; about 2 h of CPU per condition |
 | Compare Whisper large-v3, AI4Bharat Indic models and a commercial hi-IN API | ⏳ | Prakhar | Hugging Face is blocked in the cloud sandbox: download models on a laptop |
 | Speaker separation (diarisation), with its effect on note errors measured | 💡 | Prakhar, Arnav | Today we assume speaker turns are given |

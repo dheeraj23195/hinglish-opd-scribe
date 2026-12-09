@@ -191,3 +191,16 @@ def test_hint_collapse_rule():
     assert collapsed("Seek hai, sectron nahi denge.", 12.3)
     assert not collapsed("Croak Thora Red Hai, Ye Viral Auti Hai, Antibiotic Ki Zaroorat Nahi, Cetirizine 10 mg", 12.4)
     assert not collapsed("Clasizocam", 1.2)                          # short clips are never judged
+
+
+def test_last_visit_dose_is_not_todays_prescription():
+    """ASR often drops the '?' in 'Pichli baar Glycomet 500 diya tha, le rahe ho?' (held-out v2, V2-02)."""
+    from opdscribe.extract import extract
+    from opdscribe.schema import Turn
+
+    turns = [Turn("doctor", "पिछली बार ग्लाइकमत 500 ग्लाइ था, ले रहे हो।"), Turn("patient", "हाँ"),
+             Turn("doctor", "Glycomet 1000 mg, 1-0-1, खाने के बाद, एक महिने")]
+    meds = extract(turns).medications
+    assert [(m.drug_id, m.dose_value) for m in meds] == [("metformin", 1000.0)]
+    # a turn that also changes something now still counts as a prescription
+    assert extract([Turn("doctor", "Pehle wali dawai band, Telma 40 roz ek baar")]).medications[0].drug_id == "telmisartan"

@@ -77,6 +77,30 @@ See [docs/metric.md](docs/metric.md) and [docs/data_card.md](docs/data_card.md).
 
 Method notes: normaliser changes were guided only by the synthetic (dev) transcripts and frozen (commit 9732678) before scoring held-out ASR output. Speech is one clean synthetic voice, so these are optimistic numbers. Details: [docs/asr_benchmark.md](docs/asr_benchmark.md), `results/asr/asr_analysis.json`, `results/extractor_progress.json`.
 
+## v0.3: drug-name hints for Whisper
+
+Most critical errors from real ASR are medicine names Whisper mangles, so v0.3 gives Whisper a hint list of drug names (`hotwords`, 200 tokens). The list comes only from the lexicon, in a general prescribing order, with no test sentences. Hints sometimes make Whisper drop most of a turn, so a **fallback** goes back to plain decoding when the hinted text is too short for the clip. That rule was frozen (commit 36d1355) before held-out v2 was transcribed. Whisper medium, clean synthetic voice, v0.3 lexicon in every arm:
+
+| Set | Arm | WER | CS-WER | Critical / consult | Missed medicines / consult | Consults with ≥1 critical |
+|---|---|---|---|---|---|---|
+| v1 + synthetic (16) | no hints | 0.449 | 0.391 | 1.25 | 0.88 | 94% |
+| | hints + fallback | 0.447 | 0.364 | **0.81** | 0.56 | 56% |
+| **held-out v2 (12)** | no hints | 0.513 | 0.443 | 1.17 | 0.67 | 67% |
+| | hints + fallback, scored with the extractor as frozen (**the fair test**) | 0.546 | 0.430 | **0.92** | 0.58 | 58% |
+| | hints + fallback, after the past-visit extractor fix (*seen v2*) | 0.546 | 0.430 | 0.83 | 0.58 | 50% |
+| | hints + fallback 2, after the fix (*exploratory, seen v2*) | 0.473 | 0.346 | 0.58 | 0.25 | 33% |
+
+**How to read this.**
+- On the first 16 consults, hints cut critical errors by about a third: 6 consults improved and none got worse (sign test p = 0.03). WER did not change, which again shows WER misses what matters.
+- On held-out v2, the fair test, the frozen rule helped less: −21%, with 5 consults better and 3 worse (p = 0.73, not significant).
+- The consults that got worse show a new failure. On some turns the hints made Whisper produce garbage ("ੰ ে �foot … Books and Music", "Gro expiration"). That garbage was long enough to pass the too-short check, so whole prescriptions were lost.
+- Two changes came **after looking at v2**, so their v2 numbers are in-sample, not evidence:
+  - *Fallback 2* also goes back to plain decoding when the hinted text contains other scripts, or when plain decoding found a medicine that the hinted text lost. It costs two decodes per clip. On the earlier 16 consults it matches the frozen rule.
+  - An extractor fix: better ASR exposed a bug where "pichli baar Glycomet 500 diya tha" (last visit) was read as today's dose once Whisper dropped the question mark. The fix changes nothing on any typed consult.
+- Both changes must be confirmed on new audio (outside consults, role-play recordings) before anyone relies on them.
+
+Reproduce with `scripts/asr_benchmark.py --drug-bias`, `scripts/hint_fallback.py [--exploratory]`, `scripts/eval_asr_cache.py` and `scripts/compare_asr_arms.py`. Numbers are in `results/v0.3/asr_eval.json`.
+
 ## Repository map
 
 | Path | What |

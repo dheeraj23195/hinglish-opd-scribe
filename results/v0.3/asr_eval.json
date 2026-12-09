@@ -1058,5 +1058,3706 @@
     ]
    }
   ]
+ },
+ "medium|clean|v0.3-lexicon|drug-hint": {
+  "n": 16,
+  "wer": 0.49726758388171416,
+  "cs_wer": 0.42575037007942657,
+  "clinical_error_score": 15.5625,
+  "critical_per_consult": 0.875,
+  "major_per_consult": 3.25,
+  "pct_consults_with_critical": 56.25,
+  "per_consult": [
+   {
+    "consult_id": "H01",
+    "wer": 0.42105263157894735,
+    "cs_wer": 0.32817337461300317,
+    "score": 12.0,
+    "critical": 0,
+    "major": 3,
+    "minor": 3,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "runny_nose"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "fever"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "breathlessness"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_urti"
+     ],
+     [
+      "minor",
+      "missed_allergy",
+      "no_known_allergy"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "cetirizine: HS->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H02",
+    "wer": 0.7014925373134329,
+    "cs_wer": 0.7100775193798451,
+    "score": 13.0,
+    "critical": 2,
+    "major": 1,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "abdominal_pain"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ors"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ondansetron"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H03",
+    "wer": 0.40298507462686567,
+    "cs_wer": 0.24413145539906103,
+    "score": 1.0,
+    "critical": 0,
+    "major": 0,
+    "minor": 1,
+    "errors": [
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H04",
+    "wer": 0.6216216216216216,
+    "cs_wer": 0.642857142857143,
+    "score": 21.0,
+    "critical": 3,
+    "major": 2,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "hallucinated_finding",
+      "rash"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "uti"
+     ],
+     [
+      "critical",
+      "missed_allergy",
+      "sulfonamide_allergy"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "nitrofurantoin"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H05",
+    "wer": 0.8235294117647058,
+    "cs_wer": 0.7764705882352941,
+    "score": 22.0,
+    "critical": 2,
+    "major": 3,
+    "minor": 3,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "body_ache"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "cough"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "runny_nose"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_fever"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "azithromycin"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "temperature"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H06",
+    "wer": 0.5942028985507246,
+    "cs_wer": 0.47931526390870194,
+    "score": 16.0,
+    "critical": 1,
+    "major": 3,
+    "minor": 2,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "dizziness"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "chest_pain"
+     ],
+     [
+      "critical",
+      "dose_changed",
+      "amlodipine: 5->52.0"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "amlodipine: OD->None"
+     ],
+     [
+      "major",
+      "course_duration_changed",
+      "amlodipine: 30->None"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H07",
+    "wer": 0.6,
+    "cs_wer": 0.5103578154425612,
+    "score": 18.0,
+    "critical": 0,
+    "major": 6,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "breathlessness"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "cough"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "asthma"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "salbutamol: SOS->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "montelukast: HS->None"
+     ],
+     [
+      "major",
+      "course_duration_changed",
+      "montelukast: 14->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H08",
+    "wer": 0.7321428571428571,
+    "cs_wer": 0.709486166007905,
+    "score": 17.0,
+    "critical": 1,
+    "major": 4,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "body_ache"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "dengue"
+     ],
+     [
+      "critical",
+      "dose_changed",
+      "paracetamol: 650->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: TDS->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P001-V1",
+    "wer": 0.4,
+    "cs_wer": 0.27901234567901234,
+    "score": 20.0,
+    "critical": 2,
+    "major": 3,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "nausea"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "headache"
+     ],
+     [
+      "critical",
+      "missed_allergy",
+      "sulfonamide_allergy"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: SOS->None"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "domperidone"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P002-V1",
+    "wer": 0.4423076923076923,
+    "cs_wer": 0.32662192393736017,
+    "score": 13.0,
+    "critical": 0,
+    "major": 4,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "body_ache"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "cough"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypertension"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "dengue"
+     ],
+     [
+      "major",
+      "vital_changed",
+      "temperature: 100.5/None->105.0/None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P002-V2",
+    "wer": 0.35514018691588783,
+    "cs_wer": 0.2796352583586626,
+    "score": 13.0,
+    "critical": 0,
+    "major": 4,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fatigue"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "chest_pain"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypertension"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "metformin: BD->None"
+     ],
+     [
+      "major",
+      "vital_changed",
+      "fasting_glucose: 168/None->100.0/None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P003-V1",
+    "wer": 0.32954545454545453,
+    "cs_wer": 0.19509043927648576,
+    "score": 16.0,
+    "critical": 0,
+    "major": 5,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "nausea"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "headache"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypothyroidism"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: SOS->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "domperidone: SOS->None"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P003-V2",
+    "wer": 0.38461538461538464,
+    "cs_wer": 0.2968036529680365,
+    "score": 14.0,
+    "critical": 1,
+    "major": 2,
+    "minor": 3,
+    "errors": [
+     [
+      "minor",
+      "duration_changed",
+      "body_ache: 7.0->None"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "cough"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypothyroidism"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_fever"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "pulse"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P004-V1",
+    "wer": 0.40869565217391307,
+    "cs_wer": 0.39255014326647564,
+    "score": 22.0,
+    "critical": 1,
+    "major": 5,
+    "minor": 2,
+    "errors": [
+     [
+      "minor",
+      "duration_changed",
+      "fever: 7.0->None"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "runny_nose"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "cough"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypertension"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_urti"
+     ],
+     [
+      "critical",
+      "missed_allergy",
+      "penicillin_allergy"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "cetirizine: HS->None"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "temperature"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P004-V2",
+    "wer": 0.37142857142857144,
+    "cs_wer": 0.34207764952780695,
+    "score": 17.0,
+    "critical": 1,
+    "major": 3,
+    "minor": 3,
+    "errors": [
+     [
+      "minor",
+      "duration_changed",
+      "dizziness: 7.0->None"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "headache"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "chest_pain"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypertension"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "hypertension"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "amoxicillin"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P005-V1",
+    "wer": 0.36752136752136755,
+    "cs_wer": 0.2993451824134705,
+    "score": 14.0,
+    "critical": 0,
+    "major": 4,
+    "minor": 2,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "runny_nose"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "cough"
+     ],
+     [
+      "minor",
+      "duration_changed",
+      "fever: 7.0->None"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_urti"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "cetirizine: HS->None"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "temperature"
+     ]
+    ]
+   }
+  ]
+ },
+ "medium|clean|v0.3-lexicon|drug-hint+fallback": {
+  "n": 16,
+  "wer": 0.4473229484539246,
+  "cs_wer": 0.36355620122561005,
+  "clinical_error_score": 15.25,
+  "critical_per_consult": 0.8125,
+  "major_per_consult": 3.1875,
+  "pct_consults_with_critical": 56.25,
+  "per_consult": [
+   {
+    "consult_id": "H01",
+    "wer": 0.42105263157894735,
+    "cs_wer": 0.32817337461300317,
+    "score": 12.0,
+    "critical": 0,
+    "major": 3,
+    "minor": 3,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "runny_nose"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "fever"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "breathlessness"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_urti"
+     ],
+     [
+      "minor",
+      "missed_allergy",
+      "no_known_allergy"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "cetirizine: HS->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H02",
+    "wer": 0.5522388059701493,
+    "cs_wer": 0.5193798449612405,
+    "score": 17.0,
+    "critical": 2,
+    "major": 2,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "abdominal_pain"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "gastroenteritis"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ors"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ondansetron"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "pulse"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H03",
+    "wer": 0.43283582089552236,
+    "cs_wer": 0.3129890453834116,
+    "score": 2.0,
+    "critical": 0,
+    "major": 0,
+    "minor": 2,
+    "errors": [
+     [
+      "minor",
+      "missed_vital",
+      "fasting_glucose"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H04",
+    "wer": 0.4594594594594595,
+    "cs_wer": 0.3425655976676385,
+    "score": 16.0,
+    "critical": 2,
+    "major": 2,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "hallucinated_finding",
+      "rash"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "uti"
+     ],
+     [
+      "critical",
+      "missed_allergy",
+      "sulfonamide_allergy"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H05",
+    "wer": 0.45098039215686275,
+    "cs_wer": 0.36134453781512604,
+    "score": 20.0,
+    "critical": 2,
+    "major": 2,
+    "minor": 4,
+    "errors": [
+     [
+      "minor",
+      "duration_changed",
+      "fever: 3.0->None"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "body_ache"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "cough"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "runny_nose"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_fever"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "azithromycin"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "temperature"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H06",
+    "wer": 0.5942028985507246,
+    "cs_wer": 0.47931526390870194,
+    "score": 16.0,
+    "critical": 1,
+    "major": 3,
+    "minor": 2,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "dizziness"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "chest_pain"
+     ],
+     [
+      "critical",
+      "dose_changed",
+      "amlodipine: 5->52.0"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "amlodipine: OD->None"
+     ],
+     [
+      "major",
+      "course_duration_changed",
+      "amlodipine: 30->None"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H07",
+    "wer": 0.6,
+    "cs_wer": 0.5103578154425612,
+    "score": 18.0,
+    "critical": 0,
+    "major": 6,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "breathlessness"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "cough"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "asthma"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "salbutamol: SOS->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "montelukast: HS->None"
+     ],
+     [
+      "major",
+      "course_duration_changed",
+      "montelukast: 14->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H08",
+    "wer": 0.6071428571428571,
+    "cs_wer": 0.5652173913043479,
+    "score": 14.0,
+    "critical": 1,
+    "major": 3,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "body_ache"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "dengue"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P001-V1",
+    "wer": 0.38,
+    "cs_wer": 0.2654320987654321,
+    "score": 20.0,
+    "critical": 2,
+    "major": 3,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "nausea"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "headache"
+     ],
+     [
+      "critical",
+      "missed_allergy",
+      "sulfonamide_allergy"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: SOS->None"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "domperidone"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P002-V1",
+    "wer": 0.4423076923076923,
+    "cs_wer": 0.32662192393736017,
+    "score": 13.0,
+    "critical": 0,
+    "major": 4,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "body_ache"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "cough"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypertension"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "dengue"
+     ],
+     [
+      "major",
+      "vital_changed",
+      "temperature: 100.5/None->105.0/None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P002-V2",
+    "wer": 0.35514018691588783,
+    "cs_wer": 0.2796352583586626,
+    "score": 13.0,
+    "critical": 0,
+    "major": 4,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fatigue"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "chest_pain"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypertension"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "metformin: BD->None"
+     ],
+     [
+      "major",
+      "vital_changed",
+      "fasting_glucose: 168/None->100.0/None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P003-V1",
+    "wer": 0.32954545454545453,
+    "cs_wer": 0.19509043927648576,
+    "score": 16.0,
+    "critical": 0,
+    "major": 5,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "nausea"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "headache"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypothyroidism"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: SOS->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "domperidone: SOS->None"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P003-V2",
+    "wer": 0.38461538461538464,
+    "cs_wer": 0.2968036529680365,
+    "score": 14.0,
+    "critical": 1,
+    "major": 2,
+    "minor": 3,
+    "errors": [
+     [
+      "minor",
+      "duration_changed",
+      "body_ache: 7.0->None"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "cough"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypothyroidism"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_fever"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "pulse"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P004-V1",
+    "wer": 0.40869565217391307,
+    "cs_wer": 0.39255014326647564,
+    "score": 22.0,
+    "critical": 1,
+    "major": 5,
+    "minor": 2,
+    "errors": [
+     [
+      "minor",
+      "duration_changed",
+      "fever: 7.0->None"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "runny_nose"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "cough"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypertension"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_urti"
+     ],
+     [
+      "critical",
+      "missed_allergy",
+      "penicillin_allergy"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "cetirizine: HS->None"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "temperature"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P004-V2",
+    "wer": 0.37142857142857144,
+    "cs_wer": 0.34207764952780695,
+    "score": 17.0,
+    "critical": 1,
+    "major": 3,
+    "minor": 3,
+    "errors": [
+     [
+      "minor",
+      "duration_changed",
+      "dizziness: 7.0->None"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "headache"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "chest_pain"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypertension"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "hypertension"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "amoxicillin"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P005-V1",
+    "wer": 0.36752136752136755,
+    "cs_wer": 0.2993451824134705,
+    "score": 14.0,
+    "critical": 0,
+    "major": 4,
+    "minor": 2,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "runny_nose"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "cough"
+     ],
+     [
+      "minor",
+      "duration_changed",
+      "fever: 7.0->None"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_urti"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "cetirizine: HS->None"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "temperature"
+     ]
+    ]
+   }
+  ]
+ },
+ "medium|clean|v0.3-lexicon|drug-hint|heldout_v2": {
+  "n": 12,
+  "wer": 0.5479501365711474,
+  "cs_wer": 0.4394114450544954,
+  "clinical_error_score": 11.25,
+  "critical_per_consult": 0.8333333333333334,
+  "major_per_consult": 2.25,
+  "pct_consults_with_critical": 50.0,
+  "per_consult": [
+   {
+    "consult_id": "V2-01",
+    "wer": 0.7659574468085106,
+    "cs_wer": 0.5696465696465696,
+    "score": 19.0,
+    "critical": 2,
+    "major": 3,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "loss_of_appetite"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_fever"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ors"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-02",
+    "wer": 0.4146341463414634,
+    "cs_wer": 0.22535211267605634,
+    "score": 3.0,
+    "critical": 0,
+    "major": 1,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fatigue"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-03",
+    "wer": 0.717948717948718,
+    "cs_wer": 0.7448747152619591,
+    "score": 14.0,
+    "critical": 1,
+    "major": 3,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "dysuria"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "abdominal_pain"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "uti"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "nitrofurantoin"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-04",
+    "wer": 0.38095238095238093,
+    "cs_wer": 0.19823788546255508,
+    "score": 1.0,
+    "critical": 0,
+    "major": 0,
+    "minor": 1,
+    "errors": [
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "chest_pain"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-05",
+    "wer": 0.5490196078431373,
+    "cs_wer": 0.3268817204301075,
+    "score": 17.0,
+    "critical": 1,
+    "major": 4,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "sore_throat"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "pharyngitis"
+     ],
+     [
+      "critical",
+      "missed_allergy",
+      "penicillin_allergy"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "azithromycin: OD->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: SOS->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-06",
+    "wer": 0.4883720930232558,
+    "cs_wer": 0.38876889848812096,
+    "score": 10.0,
+    "critical": 0,
+    "major": 3,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "headache"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypertension"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "telmisartan: OD->None"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-07",
+    "wer": 0.17142857142857143,
+    "cs_wer": 0.20887728459530028,
+    "score": 7.0,
+    "critical": 0,
+    "major": 2,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "sore_throat"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_fever"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-08",
+    "wer": 0.6956521739130435,
+    "cs_wer": 0.6483253588516747,
+    "score": 21.0,
+    "critical": 3,
+    "major": 2,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "diarrhoea"
+     ],
+     [
+      "critical",
+      "negation_flip",
+      "fever: False->True"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "gastroenteritis"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ors"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ondansetron"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-09",
+    "wer": 0.32608695652173914,
+    "cs_wer": 0.1488888888888889,
+    "score": 6.0,
+    "critical": 0,
+    "major": 2,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "breathlessness"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "salbutamol: SOS->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-10",
+    "wer": 0.5,
+    "cs_wer": 0.3484042553191489,
+    "score": 12.0,
+    "critical": 0,
+    "major": 4,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "loss_of_appetite"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "typhoid"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: SOS->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-11",
+    "wer": 0.7142857142857143,
+    "cs_wer": 0.6676136363636364,
+    "score": 17.0,
+    "critical": 2,
+    "major": 2,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "nausea"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "dizziness"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "migraine"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ibuprofen"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "domperidone"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-12",
+    "wer": 0.851063829787234,
+    "cs_wer": 0.7970660146699267,
+    "score": 8.0,
+    "critical": 1,
+    "major": 1,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_diagnosis",
+      "dengue"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ]
+    ]
+   }
+  ]
+ },
+ "medium|clean|v0.3-lexicon|drug-hint+fallback|heldout_v2": {
+  "n": 12,
+  "wer": 0.5461770869257574,
+  "cs_wer": 0.4295361851792355,
+  "clinical_error_score": 11.5,
+  "critical_per_consult": 0.8333333333333334,
+  "major_per_consult": 2.3333333333333335,
+  "pct_consults_with_critical": 50.0,
+  "per_consult": [
+   {
+    "consult_id": "V2-01",
+    "wer": 0.7446808510638298,
+    "cs_wer": 0.45114345114345117,
+    "score": 22.0,
+    "critical": 2,
+    "major": 4,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "loss_of_appetite"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_fever"
+     ],
+     [
+      "critical",
+      "dose_changed",
+      "paracetamol: 5->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: TDS->None"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ors"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-02",
+    "wer": 0.4146341463414634,
+    "cs_wer": 0.22535211267605634,
+    "score": 3.0,
+    "critical": 0,
+    "major": 1,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fatigue"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-03",
+    "wer": 0.717948717948718,
+    "cs_wer": 0.7448747152619591,
+    "score": 14.0,
+    "critical": 1,
+    "major": 3,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "dysuria"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "abdominal_pain"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "uti"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "nitrofurantoin"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-04",
+    "wer": 0.38095238095238093,
+    "cs_wer": 0.19823788546255508,
+    "score": 1.0,
+    "critical": 0,
+    "major": 0,
+    "minor": 1,
+    "errors": [
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "chest_pain"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-05",
+    "wer": 0.5490196078431373,
+    "cs_wer": 0.3268817204301075,
+    "score": 17.0,
+    "critical": 1,
+    "major": 4,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "sore_throat"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "pharyngitis"
+     ],
+     [
+      "critical",
+      "missed_allergy",
+      "penicillin_allergy"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "azithromycin: OD->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: SOS->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-06",
+    "wer": 0.4883720930232558,
+    "cs_wer": 0.38876889848812096,
+    "score": 10.0,
+    "critical": 0,
+    "major": 3,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "headache"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypertension"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "telmisartan: OD->None"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-07",
+    "wer": 0.17142857142857143,
+    "cs_wer": 0.20887728459530028,
+    "score": 7.0,
+    "critical": 0,
+    "major": 2,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "sore_throat"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_fever"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-08",
+    "wer": 0.6956521739130435,
+    "cs_wer": 0.6483253588516747,
+    "score": 21.0,
+    "critical": 3,
+    "major": 2,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "diarrhoea"
+     ],
+     [
+      "critical",
+      "negation_flip",
+      "fever: False->True"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "gastroenteritis"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ors"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ondansetron"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-09",
+    "wer": 0.32608695652173914,
+    "cs_wer": 0.1488888888888889,
+    "score": 6.0,
+    "critical": 0,
+    "major": 2,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "breathlessness"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "salbutamol: SOS->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-10",
+    "wer": 0.5,
+    "cs_wer": 0.3484042553191489,
+    "score": 12.0,
+    "critical": 0,
+    "major": 4,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "loss_of_appetite"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "typhoid"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: SOS->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-11",
+    "wer": 0.7142857142857143,
+    "cs_wer": 0.6676136363636364,
+    "score": 17.0,
+    "critical": 2,
+    "major": 2,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "nausea"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "dizziness"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "migraine"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ibuprofen"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "domperidone"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-12",
+    "wer": 0.851063829787234,
+    "cs_wer": 0.7970660146699267,
+    "score": 8.0,
+    "critical": 1,
+    "major": 1,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_diagnosis",
+      "dengue"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ]
+    ]
+   }
+  ]
+ },
+ "medium|clean|v0.3-lexicon|drug-hint+fallback2 (exploratory)": {
+  "n": 16,
+  "wer": 0.44369976004812756,
+  "cs_wer": 0.35998986741676553,
+  "clinical_error_score": 14.875,
+  "critical_per_consult": 0.8125,
+  "major_per_consult": 3.0625,
+  "pct_consults_with_critical": 56.25,
+  "per_consult": [
+   {
+    "consult_id": "H01",
+    "wer": 0.42105263157894735,
+    "cs_wer": 0.32817337461300317,
+    "score": 12.0,
+    "critical": 0,
+    "major": 3,
+    "minor": 3,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "runny_nose"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "fever"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "breathlessness"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_urti"
+     ],
+     [
+      "minor",
+      "missed_allergy",
+      "no_known_allergy"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "cetirizine: HS->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H02",
+    "wer": 0.5522388059701493,
+    "cs_wer": 0.5193798449612405,
+    "score": 17.0,
+    "critical": 2,
+    "major": 2,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "abdominal_pain"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "gastroenteritis"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ors"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ondansetron"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "pulse"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H03",
+    "wer": 0.43283582089552236,
+    "cs_wer": 0.3129890453834116,
+    "score": 2.0,
+    "critical": 0,
+    "major": 0,
+    "minor": 2,
+    "errors": [
+     [
+      "minor",
+      "missed_vital",
+      "fasting_glucose"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H04",
+    "wer": 0.4594594594594595,
+    "cs_wer": 0.3425655976676385,
+    "score": 16.0,
+    "critical": 2,
+    "major": 2,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "hallucinated_finding",
+      "rash"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "uti"
+     ],
+     [
+      "critical",
+      "missed_allergy",
+      "sulfonamide_allergy"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H05",
+    "wer": 0.45098039215686275,
+    "cs_wer": 0.36134453781512604,
+    "score": 20.0,
+    "critical": 2,
+    "major": 2,
+    "minor": 4,
+    "errors": [
+     [
+      "minor",
+      "duration_changed",
+      "fever: 3.0->None"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "body_ache"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "cough"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "runny_nose"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_fever"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "azithromycin"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "temperature"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H06",
+    "wer": 0.5362318840579711,
+    "cs_wer": 0.4222539229671898,
+    "score": 10.0,
+    "critical": 1,
+    "major": 1,
+    "minor": 2,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "dizziness"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "chest_pain"
+     ],
+     [
+      "critical",
+      "dose_changed",
+      "amlodipine: 5->None"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H07",
+    "wer": 0.6,
+    "cs_wer": 0.5103578154425612,
+    "score": 18.0,
+    "critical": 0,
+    "major": 6,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "breathlessness"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "cough"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "asthma"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "salbutamol: SOS->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "montelukast: HS->None"
+     ],
+     [
+      "major",
+      "course_duration_changed",
+      "montelukast: 14->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "H08",
+    "wer": 0.6071428571428571,
+    "cs_wer": 0.5652173913043479,
+    "score": 14.0,
+    "critical": 1,
+    "major": 3,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "body_ache"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "dengue"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P001-V1",
+    "wer": 0.38,
+    "cs_wer": 0.2654320987654321,
+    "score": 20.0,
+    "critical": 2,
+    "major": 3,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "nausea"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "headache"
+     ],
+     [
+      "critical",
+      "missed_allergy",
+      "sulfonamide_allergy"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: SOS->None"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "domperidone"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P002-V1",
+    "wer": 0.4423076923076923,
+    "cs_wer": 0.32662192393736017,
+    "score": 13.0,
+    "critical": 0,
+    "major": 4,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "body_ache"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "cough"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypertension"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "dengue"
+     ],
+     [
+      "major",
+      "vital_changed",
+      "temperature: 100.5/None->105.0/None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P002-V2",
+    "wer": 0.35514018691588783,
+    "cs_wer": 0.2796352583586626,
+    "score": 13.0,
+    "critical": 0,
+    "major": 4,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fatigue"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "chest_pain"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypertension"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "metformin: BD->None"
+     ],
+     [
+      "major",
+      "vital_changed",
+      "fasting_glucose: 168/None->100.0/None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P003-V1",
+    "wer": 0.32954545454545453,
+    "cs_wer": 0.19509043927648576,
+    "score": 16.0,
+    "critical": 0,
+    "major": 5,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "nausea"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "headache"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypothyroidism"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: SOS->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "domperidone: SOS->None"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P003-V2",
+    "wer": 0.38461538461538464,
+    "cs_wer": 0.2968036529680365,
+    "score": 14.0,
+    "critical": 1,
+    "major": 2,
+    "minor": 3,
+    "errors": [
+     [
+      "minor",
+      "duration_changed",
+      "body_ache: 7.0->None"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "cough"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypothyroidism"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_fever"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "pulse"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P004-V1",
+    "wer": 0.40869565217391307,
+    "cs_wer": 0.39255014326647564,
+    "score": 22.0,
+    "critical": 1,
+    "major": 5,
+    "minor": 2,
+    "errors": [
+     [
+      "minor",
+      "duration_changed",
+      "fever: 7.0->None"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "runny_nose"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "cough"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypertension"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_urti"
+     ],
+     [
+      "critical",
+      "missed_allergy",
+      "penicillin_allergy"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "cetirizine: HS->None"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "temperature"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P004-V2",
+    "wer": 0.37142857142857144,
+    "cs_wer": 0.34207764952780695,
+    "score": 17.0,
+    "critical": 1,
+    "major": 3,
+    "minor": 3,
+    "errors": [
+     [
+      "minor",
+      "duration_changed",
+      "dizziness: 7.0->None"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "headache"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "chest_pain"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypertension"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "hypertension"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "amoxicillin"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "P005-V1",
+    "wer": 0.36752136752136755,
+    "cs_wer": 0.2993451824134705,
+    "score": 14.0,
+    "critical": 0,
+    "major": 4,
+    "minor": 2,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "runny_nose"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "cough"
+     ],
+     [
+      "minor",
+      "duration_changed",
+      "fever: 7.0->None"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_urti"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "cetirizine: HS->None"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "temperature"
+     ]
+    ]
+   }
+  ]
+ },
+ "medium|clean|v0.3-lexicon|drug-hint+fallback2 (exploratory)|heldout_v2": {
+  "n": 12,
+  "wer": 0.4726660685343525,
+  "cs_wer": 0.34588775627799745,
+  "clinical_error_score": 10.75,
+  "critical_per_consult": 0.5833333333333334,
+  "major_per_consult": 2.5,
+  "pct_consults_with_critical": 33.33333333333333,
+  "per_consult": [
+   {
+    "consult_id": "V2-01",
+    "wer": 0.7446808510638298,
+    "cs_wer": 0.45114345114345117,
+    "score": 22.0,
+    "critical": 2,
+    "major": 4,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "loss_of_appetite"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_fever"
+     ],
+     [
+      "critical",
+      "dose_changed",
+      "paracetamol: 5->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: TDS->None"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ors"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-02",
+    "wer": 0.4146341463414634,
+    "cs_wer": 0.22535211267605634,
+    "score": 3.0,
+    "critical": 0,
+    "major": 1,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fatigue"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-03",
+    "wer": 0.41025641025641024,
+    "cs_wer": 0.4100227790432802,
+    "score": 12.0,
+    "critical": 0,
+    "major": 4,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "dysuria"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "abdominal_pain"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "uti"
+     ],
+     [
+      "major",
+      "course_duration_changed",
+      "nitrofurantoin: 5->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-04",
+    "wer": 0.38095238095238093,
+    "cs_wer": 0.19823788546255508,
+    "score": 1.0,
+    "critical": 0,
+    "major": 0,
+    "minor": 1,
+    "errors": [
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "chest_pain"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-05",
+    "wer": 0.5490196078431373,
+    "cs_wer": 0.3268817204301075,
+    "score": 17.0,
+    "critical": 1,
+    "major": 4,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "sore_throat"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "pharyngitis"
+     ],
+     [
+      "critical",
+      "missed_allergy",
+      "penicillin_allergy"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "azithromycin: OD->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: SOS->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-06",
+    "wer": 0.4418604651162791,
+    "cs_wer": 0.3563714902807776,
+    "score": 10.0,
+    "critical": 0,
+    "major": 3,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "headache"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypertension"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "telmisartan: OD->None"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-07",
+    "wer": 0.17142857142857143,
+    "cs_wer": 0.20887728459530028,
+    "score": 7.0,
+    "critical": 0,
+    "major": 2,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "sore_throat"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_fever"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-08",
+    "wer": 0.4782608695652174,
+    "cs_wer": 0.3062200956937799,
+    "score": 21.0,
+    "critical": 3,
+    "major": 2,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "diarrhoea"
+     ],
+     [
+      "critical",
+      "negation_flip",
+      "fever: False->True"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "gastroenteritis"
+     ],
+     [
+      "critical",
+      "dose_changed",
+      "ors: None->4.0"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ondansetron"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-09",
+    "wer": 0.32608695652173914,
+    "cs_wer": 0.1488888888888889,
+    "score": 6.0,
+    "critical": 0,
+    "major": 2,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "breathlessness"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "salbutamol: SOS->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-10",
+    "wer": 0.5,
+    "cs_wer": 0.3484042553191489,
+    "score": 12.0,
+    "critical": 0,
+    "major": 4,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "loss_of_appetite"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "typhoid"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: SOS->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-11",
+    "wer": 0.5952380952380952,
+    "cs_wer": 0.5198863636363635,
+    "score": 10.0,
+    "critical": 0,
+    "major": 3,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "nausea"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "dizziness"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "ibuprofen: SOS->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "domperidone: SOS->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-12",
+    "wer": 0.6595744680851063,
+    "cs_wer": 0.6503667481662593,
+    "score": 8.0,
+    "critical": 1,
+    "major": 1,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_diagnosis",
+      "dengue"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ]
+    ]
+   }
+  ]
+ },
+ "medium|clean|v0.3-lexicon|no-hint|heldout_v2|extractor-before-v2-fix": {
+  "n": 12,
+  "wer": 0.5131775788251477,
+  "cs_wer": 0.4428652726220943,
+  "clinical_error_score": 13.75,
+  "critical_per_consult": 1.1666666666666667,
+  "major_per_consult": 2.4166666666666665,
+  "pct_consults_with_critical": 66.66666666666666,
+  "per_consult": [
+   {
+    "consult_id": "V2-01",
+    "wer": 0.6808510638297872,
+    "cs_wer": 0.4178794178794179,
+    "score": 22.0,
+    "critical": 2,
+    "major": 4,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "loss_of_appetite"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_fever"
+     ],
+     [
+      "critical",
+      "dose_changed",
+      "paracetamol: 5->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: TDS->None"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ors"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-02",
+    "wer": 0.4634146341463415,
+    "cs_wer": 0.30985915492957744,
+    "score": 3.0,
+    "critical": 0,
+    "major": 1,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fatigue"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-03",
+    "wer": 0.3333333333333333,
+    "cs_wer": 0.31890660592255127,
+    "score": 10.0,
+    "critical": 0,
+    "major": 3,
+    "minor": 1,
+    "errors": [
+     [
+      "minor",
+      "duration_changed",
+      "dysuria: 2.0->None"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "abdominal_pain"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "uti"
+     ],
+     [
+      "major",
+      "course_duration_changed",
+      "nitrofurantoin: 5->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-04",
+    "wer": 0.47619047619047616,
+    "cs_wer": 0.3854625550660793,
+    "score": 10.0,
+    "critical": 1,
+    "major": 1,
+    "minor": 2,
+    "errors": [
+     [
+      "minor",
+      "duration_changed",
+      "heartburn: 30.0->None"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "chest_pain"
+     ],
+     [
+      "critical",
+      "dose_changed",
+      "pantoprazole: 40->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "pantoprazole: None->OD"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-05",
+    "wer": 0.6470588235294118,
+    "cs_wer": 0.6129032258064516,
+    "score": 22.0,
+    "critical": 2,
+    "major": 4,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "sore_throat"
+     ],
+     [
+      "major",
+      "hallucinated_finding",
+      "rash"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "pharyngitis"
+     ],
+     [
+      "critical",
+      "missed_allergy",
+      "penicillin_allergy"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "azithromycin: OD->None"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-06",
+    "wer": 0.5581395348837209,
+    "cs_wer": 0.550755939524838,
+    "score": 12.0,
+    "critical": 1,
+    "major": 2,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "headache"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypertension"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "telmisartan"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-07",
+    "wer": 0.2571428571428571,
+    "cs_wer": 0.24804177545691908,
+    "score": 7.0,
+    "critical": 0,
+    "major": 2,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "sore_throat"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_fever"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-08",
+    "wer": 0.5,
+    "cs_wer": 0.2942583732057416,
+    "score": 21.0,
+    "critical": 3,
+    "major": 2,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "diarrhoea"
+     ],
+     [
+      "critical",
+      "negation_flip",
+      "fever: False->True"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "gastroenteritis"
+     ],
+     [
+      "critical",
+      "dose_changed",
+      "ors: None->4.0"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ondansetron"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-09",
+    "wer": 0.5434782608695652,
+    "cs_wer": 0.5777777777777777,
+    "score": 20.0,
+    "critical": 2,
+    "major": 3,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "breathlessness"
+     ],
+     [
+      "critical",
+      "dose_changed",
+      "salbutamol: 2->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "salbutamol: SOS->HS"
+     ],
+     [
+      "major",
+      "course_duration_changed",
+      "salbutamol: None->3.0"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "montelukast"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "spo2"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-10",
+    "wer": 0.4411764705882353,
+    "cs_wer": 0.4654255319148936,
+    "score": 19.0,
+    "critical": 2,
+    "major": 3,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "loss_of_appetite"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "typhoid"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "azithromycin"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-11",
+    "wer": 0.6190476190476191,
+    "cs_wer": 0.534090909090909,
+    "score": 10.0,
+    "critical": 0,
+    "major": 3,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "nausea"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "dizziness"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "ibuprofen: SOS->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "domperidone: SOS->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-12",
+    "wer": 0.6382978723404256,
+    "cs_wer": 0.5990220048899756,
+    "score": 9.0,
+    "critical": 1,
+    "major": 1,
+    "minor": 1,
+    "errors": [
+     [
+      "minor",
+      "duration_changed",
+      "rash: 1.0->None"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "dengue"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ]
+    ]
+   }
+  ]
+ },
+ "medium|clean|v0.3-lexicon|drug-hint+fallback|heldout_v2|extractor-before-v2-fix": {
+  "n": 12,
+  "wer": 0.5461770869257574,
+  "cs_wer": 0.4295361851792355,
+  "clinical_error_score": 11.916666666666666,
+  "critical_per_consult": 0.9166666666666666,
+  "major_per_consult": 2.3333333333333335,
+  "pct_consults_with_critical": 58.333333333333336,
+  "per_consult": [
+   {
+    "consult_id": "V2-01",
+    "wer": 0.7446808510638298,
+    "cs_wer": 0.45114345114345117,
+    "score": 22.0,
+    "critical": 2,
+    "major": 4,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "loss_of_appetite"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_fever"
+     ],
+     [
+      "critical",
+      "dose_changed",
+      "paracetamol: 5->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: TDS->None"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ors"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-02",
+    "wer": 0.4146341463414634,
+    "cs_wer": 0.22535211267605634,
+    "score": 8.0,
+    "critical": 1,
+    "major": 1,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fatigue"
+     ],
+     [
+      "critical",
+      "dose_changed",
+      "metformin: 1000->500.0"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-03",
+    "wer": 0.717948717948718,
+    "cs_wer": 0.7448747152619591,
+    "score": 14.0,
+    "critical": 1,
+    "major": 3,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "dysuria"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "abdominal_pain"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "uti"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "nitrofurantoin"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-04",
+    "wer": 0.38095238095238093,
+    "cs_wer": 0.19823788546255508,
+    "score": 1.0,
+    "critical": 0,
+    "major": 0,
+    "minor": 1,
+    "errors": [
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "chest_pain"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-05",
+    "wer": 0.5490196078431373,
+    "cs_wer": 0.3268817204301075,
+    "score": 17.0,
+    "critical": 1,
+    "major": 4,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "sore_throat"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "pharyngitis"
+     ],
+     [
+      "critical",
+      "missed_allergy",
+      "penicillin_allergy"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "azithromycin: OD->None"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: SOS->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-06",
+    "wer": 0.4883720930232558,
+    "cs_wer": 0.38876889848812096,
+    "score": 10.0,
+    "critical": 0,
+    "major": 3,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "headache"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "hypertension"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "telmisartan: OD->None"
+     ],
+     [
+      "minor",
+      "missed_vital",
+      "bp"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-07",
+    "wer": 0.17142857142857143,
+    "cs_wer": 0.20887728459530028,
+    "score": 7.0,
+    "critical": 0,
+    "major": 2,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "sore_throat"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "viral_fever"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-08",
+    "wer": 0.6956521739130435,
+    "cs_wer": 0.6483253588516747,
+    "score": 21.0,
+    "critical": 3,
+    "major": 2,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "diarrhoea"
+     ],
+     [
+      "critical",
+      "negation_flip",
+      "fever: False->True"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "gastroenteritis"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ors"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ondansetron"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-09",
+    "wer": 0.32608695652173914,
+    "cs_wer": 0.1488888888888889,
+    "score": 6.0,
+    "critical": 0,
+    "major": 2,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "breathlessness"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "salbutamol: SOS->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-10",
+    "wer": 0.5,
+    "cs_wer": 0.3484042553191489,
+    "score": 12.0,
+    "critical": 0,
+    "major": 4,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "fever"
+     ],
+     [
+      "major",
+      "missed_finding",
+      "loss_of_appetite"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "typhoid"
+     ],
+     [
+      "major",
+      "frequency_changed",
+      "paracetamol: SOS->None"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-11",
+    "wer": 0.7142857142857143,
+    "cs_wer": 0.6676136363636364,
+    "score": 17.0,
+    "critical": 2,
+    "major": 2,
+    "minor": 1,
+    "errors": [
+     [
+      "major",
+      "missed_finding",
+      "nausea"
+     ],
+     [
+      "minor",
+      "missed_pertinent_negative",
+      "dizziness"
+     ],
+     [
+      "major",
+      "missed_diagnosis",
+      "migraine"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "ibuprofen"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "domperidone"
+     ]
+    ]
+   },
+   {
+    "consult_id": "V2-12",
+    "wer": 0.851063829787234,
+    "cs_wer": 0.7970660146699267,
+    "score": 8.0,
+    "critical": 1,
+    "major": 1,
+    "minor": 0,
+    "errors": [
+     [
+      "major",
+      "missed_diagnosis",
+      "dengue"
+     ],
+     [
+      "critical",
+      "missed_medication",
+      "paracetamol"
+     ]
+    ]
+   }
+  ]
  }
 }

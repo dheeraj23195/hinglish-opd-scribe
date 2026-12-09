@@ -43,3 +43,25 @@ COLLAPSE_CHARS_PER_S = 5.0
 
 def collapsed(text: str, seconds: float) -> bool:
     return seconds >= COLLAPSE_MIN_SECONDS and len(text.replace(" ", "")) / seconds < COLLAPSE_CHARS_PER_S
+
+
+# ---- exploratory second rule (designed AFTER seeing held-out v2; not yet confirmed) ----
+# On v2, some hinted decodes degenerated into other scripts or random English
+# ("ੰ ে �foot ... Books and Music") while staying long enough to pass `collapsed`.
+def foreign_script(text: str) -> bool:
+    """Characters outside Devanagari, Latin, digits and punctuation (e.g. Gurmukhi, Bengali, U+FFFD)."""
+    return any(not (ch.isascii() or "ऀ" <= ch <= "ॿ" or ch in "‘’“”–—।॥")
+               for ch in text)
+
+
+def drugs_in(text: str) -> set[str]:
+    """Drugs the extractor finds in a clip (same fuzzy, cross-script matching as the real pipeline)."""
+    from ..extract import extract
+    from ..schema import Turn
+
+    return {m.drug_id for m in extract([Turn("doctor", text)]).medications}
+
+
+def prefer_plain(hinted: str, plain: str, seconds: float) -> bool:
+    """Exploratory rule: fall back if collapsed, foreign script, or the plain decode found a drug the hinted one lost."""
+    return collapsed(hinted, seconds) or foreign_script(hinted) or bool(drugs_in(plain) - drugs_in(hinted))

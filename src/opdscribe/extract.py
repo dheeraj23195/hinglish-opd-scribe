@@ -174,6 +174,18 @@ def _vitals(toks: list[str], evidence: str) -> tuple[list[Vital], set[int]]:
     return out, used
 
 
+PAST_VISIT = re.compile(r"\b(?:pichli|pichhli|pichhalee|pichalee|pichle|pichhle|pichhla|pichla|last|pehle|pahle)\s+(?:baar|bar|time|visit)\b")
+PAST_TENSE = re.compile(r"\b(?:tha|thaa|thi|thee|the|thay)\b|\ble\s+rah[ei]e?\s+ho\b")
+CHANGE_NOW = re.compile(r"\b(?:ab|abhi|aaj|aaj se|ab se|badha|badhaa|kam|band|change|kar dete|kar rahe|kar do|kar dijiye|instead|continue)\b")
+
+
+def _past_visit_only(toks: list[str]) -> bool:
+    """'Pichli baar Glycomet 500 diya tha, le rahe ho' recalls the last visit; it is not today's prescription.
+    Needed when ASR drops the question mark. A turn that also changes something now ("ab 1000 kar dete hain") still counts."""
+    s = " ".join(toks)
+    return bool(PAST_VISIT.search(s) and PAST_TENSE.search(s) and not CHANGE_NOW.search(s))
+
+
 def _med_attrs(toks: list[str], start: int, stop: int) -> dict:
     win = [t for t in toks[start:stop] if t not in DISFLUENCIES]
     s = " ".join(win)
@@ -311,8 +323,8 @@ def extract(turns: list[Turn], patient_id: str = "anon", encounter_id: str = "en
             dur = _duration_near(work, x.start, x.end) if x.category == "symptom" else None
             put_finding(Finding(x.ref_id, x.category, not neg, dur, "patient", False, turn.text))
 
-        # ---------------- medications (doctor, not questions) ----------------
-        if is_doc and not question and drug_spans:
+        # ---------------- medications (doctor, not questions, not last visit's) ----------------
+        if is_doc and not question and drug_spans and not _past_visit_only(work):
             turn_meds: list[Medication] = []
             for i, d in enumerate(drug_spans):
                 stop = drug_spans[i + 1].start if i + 1 < len(drug_spans) else len(work)
