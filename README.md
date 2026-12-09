@@ -103,6 +103,7 @@ Method notes: normaliser changes were guided only by the synthetic (dev) transcr
 | `scripts/import_outside_consults.py` | v0.3: converts consults written by outside writers ([kit](docs/outside_consult_kit.md)) to gold JSONL, reporting lexicon gaps |
 | `scripts/eval_asr_cache.py` | v0.3: re-scores cached Whisper transcripts with the current extractor |
 | `ROADMAP.md` | v0.3 plan with status and owners |
+| `CHANGELOG.md` | what v0.3 changed, in plain words |
 
 ## Roadmap
 
