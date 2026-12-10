@@ -1,0 +1,899 @@
+{
+ "provider": "gemini",
+ "model": "gemini-2.5-flash",
+ "date": "2026-12-10",
+ "sets": {
+  "heldout": {
+   "per_consult": [
+    {
+     "consult_id": "H01",
+     "rules": {
+      "score": 3.0,
+      "critical": 0,
+      "major": 0,
+      "minor": 3,
+      "missed_meds": 0,
+      "errors": []
+     },
+     "llm": {
+      "score": 5.0,
+      "critical": 1,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "critical",
+        "negation_flip",
+        "fever: False->True"
+       ]
+      ],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 5.0,
+      "critical": 1,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "critical",
+        "negation_flip",
+        "fever: False->True"
+       ]
+      ]
+     }
+    },
+    {
+     "consult_id": "H02",
+     "rules": {
+      "score": 3.0,
+      "critical": 0,
+      "major": 1,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "course_duration_changed",
+        "ors: None->2.0"
+       ]
+      ]
+     },
+     "llm": {
+      "score": 4.0,
+      "critical": 0,
+      "major": 1,
+      "minor": 1,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "frequency_changed",
+        "ors: None->SOS"
+       ]
+      ],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 4.0,
+      "critical": 0,
+      "major": 1,
+      "minor": 1,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "frequency_changed",
+        "ors: None->SOS"
+       ]
+      ]
+     }
+    },
+    {
+     "consult_id": "H03",
+     "rules": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": []
+     },
+     "llm": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": []
+     }
+    },
+    {
+     "consult_id": "H04",
+     "rules": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": []
+     },
+     "llm": {
+      "score": 3.0,
+      "critical": 0,
+      "major": 1,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "hallucinated_finding",
+        "rash"
+       ]
+      ],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 3.0,
+      "critical": 0,
+      "major": 1,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "hallucinated_finding",
+        "rash"
+       ]
+      ]
+     }
+    },
+    {
+     "consult_id": "H05",
+     "rules": {
+      "score": 1.0,
+      "critical": 0,
+      "major": 0,
+      "minor": 1,
+      "missed_meds": 0,
+      "errors": []
+     },
+     "llm": {
+      "score": 1.0,
+      "critical": 0,
+      "major": 0,
+      "minor": 1,
+      "missed_meds": 0,
+      "errors": [],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 1.0,
+      "critical": 0,
+      "major": 0,
+      "minor": 1,
+      "missed_meds": 0,
+      "errors": []
+     }
+    },
+    {
+     "consult_id": "H06",
+     "rules": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": []
+     },
+     "llm": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": []
+     }
+    },
+    {
+     "consult_id": "H07",
+     "rules": {
+      "score": 3.0,
+      "critical": 0,
+      "major": 1,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "course_duration_changed",
+        "salbutamol: None->14.0"
+       ]
+      ]
+     },
+     "llm": {
+      "score": 10.0,
+      "critical": 2,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 1,
+      "errors": [
+       [
+        "critical",
+        "missed_medication",
+        "montelukast"
+       ],
+       [
+        "critical",
+        "wrong_or_extra_medication",
+        "montair_lc"
+       ]
+      ],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 5.0,
+      "critical": 1,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "critical",
+        "wrong_or_extra_medication",
+        "montair_lc"
+       ]
+      ]
+     }
+    },
+    {
+     "consult_id": "H08",
+     "rules": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": []
+     },
+     "llm": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": []
+     }
+    }
+   ],
+   "failures": [],
+   "summary": {
+    "rules": {
+     "n": 8,
+     "critical_per_consult": 0.0,
+     "major_per_consult": 0.25,
+     "missed_meds_per_consult": 0.0,
+     "pct_consults_with_critical": 0.0,
+     "score_per_consult": 1.25
+    },
+    "llm": {
+     "n": 8,
+     "critical_per_consult": 0.375,
+     "major_per_consult": 0.25,
+     "missed_meds_per_consult": 0.125,
+     "pct_consults_with_critical": 25.0,
+     "score_per_consult": 2.875
+    },
+    "hybrid": {
+     "n": 8,
+     "critical_per_consult": 0.25,
+     "major_per_consult": 0.25,
+     "missed_meds_per_consult": 0.0,
+     "pct_consults_with_critical": 25.0,
+     "score_per_consult": 2.25
+    }
+   }
+  },
+  "heldout_v2": {
+   "per_consult": [
+    {
+     "consult_id": "V2-01",
+     "rules": {
+      "score": 6.0,
+      "critical": 0,
+      "major": 2,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "missed_finding",
+        "fever"
+       ],
+       [
+        "major",
+        "missed_finding",
+        "loss_of_appetite"
+       ]
+      ]
+     },
+     "llm": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": []
+     }
+    },
+    {
+     "consult_id": "V2-02",
+     "rules": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": []
+     },
+     "llm": {
+      "score": 3.0,
+      "critical": 0,
+      "major": 1,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "hallucinated_finding",
+        "t2dm"
+       ]
+      ],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 3.0,
+      "critical": 0,
+      "major": 1,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "hallucinated_finding",
+        "t2dm"
+       ]
+      ]
+     }
+    },
+    {
+     "consult_id": "V2-03",
+     "rules": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": []
+     },
+     "llm": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": []
+     }
+    },
+    {
+     "consult_id": "V2-04",
+     "rules": {
+      "score": 3.0,
+      "critical": 0,
+      "major": 1,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "frequency_changed",
+        "pantoprazole: None->OD"
+       ]
+      ]
+     },
+     "llm": {
+      "score": 3.0,
+      "critical": 0,
+      "major": 1,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "frequency_changed",
+        "pantoprazole: None->OD"
+       ]
+      ],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 3.0,
+      "critical": 0,
+      "major": 1,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "frequency_changed",
+        "pantoprazole: None->OD"
+       ]
+      ]
+     }
+    },
+    {
+     "consult_id": "V2-05",
+     "rules": {
+      "score": 3.0,
+      "critical": 0,
+      "major": 1,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "missed_finding",
+        "sore_throat"
+       ]
+      ]
+     },
+     "llm": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": []
+     }
+    },
+    {
+     "consult_id": "V2-06",
+     "rules": {
+      "score": 6.0,
+      "critical": 0,
+      "major": 2,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "missed_finding",
+        "headache"
+       ],
+       [
+        "major",
+        "missed_finding",
+        "hypertension"
+       ]
+      ]
+     },
+     "llm": {
+      "score": 12.0,
+      "critical": 0,
+      "major": 4,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "missed_finding",
+        "headache"
+       ],
+       [
+        "major",
+        "missed_finding",
+        "hypertension"
+       ],
+       [
+        "major",
+        "hallucinated_diagnosis",
+        "hypertension"
+       ],
+       [
+        "major",
+        "hallucinated_diagnosis",
+        "headache"
+       ]
+      ],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 12.0,
+      "critical": 0,
+      "major": 4,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "missed_finding",
+        "headache"
+       ],
+       [
+        "major",
+        "missed_finding",
+        "hypertension"
+       ],
+       [
+        "major",
+        "hallucinated_diagnosis",
+        "hypertension"
+       ],
+       [
+        "major",
+        "hallucinated_diagnosis",
+        "headache"
+       ]
+      ]
+     }
+    },
+    {
+     "consult_id": "V2-07",
+     "rules": {
+      "score": 6.0,
+      "critical": 0,
+      "major": 2,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "missed_finding",
+        "sore_throat"
+       ],
+       [
+        "major",
+        "missed_diagnosis",
+        "viral_fever"
+       ]
+      ]
+     },
+     "llm": {
+      "score": 6.0,
+      "critical": 0,
+      "major": 2,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "missed_diagnosis",
+        "viral_fever"
+       ],
+       [
+        "major",
+        "hallucinated_diagnosis",
+        "viral_urti"
+       ]
+      ],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 6.0,
+      "critical": 0,
+      "major": 2,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "missed_diagnosis",
+        "viral_fever"
+       ],
+       [
+        "major",
+        "hallucinated_diagnosis",
+        "viral_urti"
+       ]
+      ]
+     }
+    },
+    {
+     "consult_id": "V2-08",
+     "rules": {
+      "score": 8.0,
+      "critical": 1,
+      "major": 1,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "missed_finding",
+        "diarrhoea"
+       ],
+       [
+        "critical",
+        "negation_flip",
+        "fever: False->True"
+       ]
+      ]
+     },
+     "llm": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": []
+     }
+    },
+    {
+     "consult_id": "V2-09",
+     "rules": {
+      "score": 3.0,
+      "critical": 0,
+      "major": 1,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "frequency_changed",
+        "salbutamol: SOS->None"
+       ]
+      ]
+     },
+     "llm": {
+      "score": 10.0,
+      "critical": 2,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 1,
+      "errors": [
+       [
+        "critical",
+        "missed_medication",
+        "montelukast"
+       ],
+       [
+        "critical",
+        "wrong_or_extra_medication",
+        "montair_lc"
+       ]
+      ],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 5.0,
+      "critical": 1,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "critical",
+        "wrong_or_extra_medication",
+        "montair_lc"
+       ]
+      ]
+     }
+    },
+    {
+     "consult_id": "V2-10",
+     "rules": {
+      "score": 10.0,
+      "critical": 0,
+      "major": 3,
+      "minor": 1,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "missed_finding",
+        "loss_of_appetite"
+       ],
+       [
+        "major",
+        "course_duration_changed",
+        "azithromycin: 7->None"
+       ],
+       [
+        "major",
+        "frequency_changed",
+        "paracetamol: SOS->None"
+       ]
+      ]
+     },
+     "llm": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 0,
+      "critical": 0,
+      "major": 0,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": []
+     }
+    },
+    {
+     "consult_id": "V2-11",
+     "rules": {
+      "score": 9.0,
+      "critical": 0,
+      "major": 3,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "missed_finding",
+        "nausea"
+       ],
+       [
+        "major",
+        "frequency_changed",
+        "ibuprofen: SOS->None"
+       ],
+       [
+        "major",
+        "frequency_changed",
+        "domperidone: SOS->None"
+       ]
+      ]
+     }
+    },
+    {
+     "consult_id": "V2-12",
+     "rules": {
+      "score": 3.0,
+      "critical": 0,
+      "major": 1,
+      "minor": 0,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "hallucinated_finding",
+        "body_ache"
+       ]
+      ]
+     },
+     "llm": {
+      "score": 4.0,
+      "critical": 0,
+      "major": 1,
+      "minor": 1,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "hallucinated_finding",
+        "body_ache"
+       ]
+      ],
+      "dropped": []
+     },
+     "hybrid": {
+      "score": 4.0,
+      "critical": 0,
+      "major": 1,
+      "minor": 1,
+      "missed_meds": 0,
+      "errors": [
+       [
+        "major",
+        "hallucinated_finding",
+        "body_ache"
+       ]
+      ]
+     }
+    }
+   ],
+   "failures": [
+    {
+     "consult_id": "V2-11",
+     "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. "
+    }
+   ],
+   "summary": {
+    "rules": {
+     "n": 11,
+     "critical_per_consult": 0.09090909090909091,
+     "major_per_consult": 1.2727272727272727,
+     "missed_meds_per_consult": 0.0,
+     "pct_consults_with_critical": 9.090909090909092,
+     "score_per_consult": 4.363636363636363
+    },
+    "llm": {
+     "n": 11,
+     "critical_per_consult": 0.18181818181818182,
+     "major_per_consult": 0.8181818181818182,
+     "missed_meds_per_consult": 0.09090909090909091,
+     "pct_consults_with_critical": 9.090909090909092,
+     "score_per_consult": 3.4545454545454546
+    },
+    "hybrid": {
+     "n": 11,
+     "critical_per_consult": 0.09090909090909091,
+     "major_per_consult": 0.8181818181818182,
+     "missed_meds_per_consult": 0.0,
+     "pct_consults_with_critical": 9.090909090909092,
+     "score_per_consult": 3.0
+    }
+   }
+  }
+ }
+}

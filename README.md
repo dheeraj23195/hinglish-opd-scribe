@@ -101,6 +101,28 @@ Most critical errors from real ASR are medicine names Whisper mangles, so v0.3 g
 
 Reproduce with `scripts/asr_benchmark.py --drug-bias`, `scripts/hint_fallback.py [--exploratory]`, `scripts/eval_asr_cache.py` and `scripts/compare_asr_arms.py`. Numbers are in `results/v0.3/asr_eval.json`.
 
+## v0.3: rules vs LLM (Gemini 2.5 Flash) on typed held-out consults
+
+Run on 10 Dec 2026 with `scripts/llm_eval.py --provider gemini` (Gemini cannot be reached from the project sandbox, so it ran on a team laptop). Inputs are the typed held-out transcripts, not ASR output. One v2 consult (V2-11) failed at the API and is left out.
+
+| Set | Arm | Critical / consult | Major / consult | Missed medicines / consult | Consults with ≥1 critical |
+|---|---|---|---|---|---|
+| held-out v1 (8) | rules | 0.00 | 0.25 | 0.00 | 0% |
+| | Gemini | 0.38 | 0.25 | 0.12 | 25% |
+| | hybrid (rules safety net for drugs and allergies) | 0.25 | 0.25 | 0.00 | 25% |
+| held-out v2 (11) | rules | 0.09 | 1.27 | 0.00 | 9% |
+| | Gemini | 0.18 | 0.82 | 0.09 | 9% |
+| | hybrid | 0.09 | 0.82 | 0.00 | 9% |
+
+- The rules make fewer critical errors.
+- Gemini makes fewer major errors on v2, mostly doses and frequencies.
+- The hybrid keeps the rules' critical count on v2 and Gemini's lower major count.
+- Gemini's extra critical errors:
+  - it marked fever present when the patient denied it (H01);
+  - it picked the combination Montair LC where the reference note has montelukast (H07, V2-09). The hybrid's safety net catches the missing montelukast but keeps the extra Montair LC.
+- These are small sets, so treat this as a first look. Results: `results/v0.3/llm_eval.json`.
+
+
 ## Repository map
 
 | Path | What |

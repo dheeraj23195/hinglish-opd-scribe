@@ -1,0 +1,19 @@
+
+**heldout (gemini gemini-2.5-flash)**
+
+| Arm | n | Critical / consult | Major / consult | Missed meds / consult | % consults with critical |
+|---|---|---|---|---|---|
+| rules | 8 | 0.00 | 0.25 | 0.00 | 0% |
+| llm | 8 | 0.38 | 0.25 | 0.12 | 25% |
+| hybrid | 8 | 0.25 | 0.25 | 0.00 | 25% |
+
+**heldout_v2 (gemini gemini-2.5-flash)**
+
+| Arm | n | Critical / consult | Major / consult | Missed meds / consult | % consults with critical |
+|---|---|---|---|---|---|
+| rules | 11 | 0.09 | 1.27 | 0.00 | 9% |
+| llm | 11 | 0.18 | 0.82 | 0.09 | 9% |
+| hybrid | 11 | 0.09 | 0.82 | 0.00 | 9% |
+1 consult(s) failed: V2-11
+
+Wrote /Users/dheerajarora/Downloads/model/hinglish-opd-scribe/results/v0.3/llm_eval.json

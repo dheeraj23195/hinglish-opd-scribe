@@ -58,4 +58,4 @@ The owner column follows the contribution split on the mid-term slides.
 
 | Item | Status | Owner | Notes |
 |---|---|---|---|
-| Rules vs LLM vs hybrid on held-out v2 and the outside set, with an invented-fact rate | ⏳ | Rishita | Needs model API credentials set up by the team |
+| Rules vs LLM vs hybrid on held-out v2 and the outside set, with an invented-fact rate | 🔄 first run done (Gemini 2.5 Flash, typed held-out v1 and v2; see README). Outside set and invented-fact rate still to do · ⏳ | Rishita | Needs model API credentials set up by the team |
