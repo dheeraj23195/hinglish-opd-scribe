@@ -204,3 +204,17 @@ def test_last_visit_dose_is_not_todays_prescription():
     assert [(m.drug_id, m.dose_value) for m in meds] == [("metformin", 1000.0)]
     # a turn that also changes something now still counts as a prescription
     assert extract([Turn("doctor", "Pehle wali dawai band, Telma 40 roz ek baar")]).medications[0].drug_id == "telmisartan"
+
+
+def test_negation_stays_in_its_clause():
+    """'Halki si khansi hai, balgam nahi' = cough present (the 'nahi' is about phlegm)."""
+    from opdscribe.extract import extract
+    from opdscribe.schema import Turn
+
+    def f(turns):
+        return {x.concept_id: x.present for x in extract(turns).findings}
+
+    assert f([Turn("patient", "Halki si khansi hai, balgam nahi.")]) == {"cough": True}
+    assert f([Turn("patient", "khansi nahi hai")]) == {"cough": False}
+    assert f([Turn("patient", "bukhar nahi, khansi hai")]) == {"fever": False, "cough": True}
+    assert f([Turn("doctor", "Khansi ya ulti?"), Turn("patient", "Nahi, bas bukhar.")])["fever"] is True

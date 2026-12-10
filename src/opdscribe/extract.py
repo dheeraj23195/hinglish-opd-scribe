@@ -22,6 +22,7 @@ from .schema import Allergy, ClinicalNote, Finding, Medication, Turn, Vital
 NEG_TOKENS = {"nahi", "nahin", "nai", "nhi", "no", "not", "never", "mat", "नहीं", "without", "denies"}
 NEG_KEYS = {"nai", "nhi", "ni"}
 AFFIRM = {"haan", "ha", "han", "ji", "yes", "hmm", "bilkul", "haanji"}
+COPULA = {"hai", "hain", "he", "tha", "thi", "the", "है", "हैं"}
 CLAUSE_BREAK = {"lekin", "par", "but", "magar", "aur", "and", "bas", "sirf", "however"}
 QUESTION_WORDS = {"kya", "kab", "kitne", "kitna", "kaisa", "kaise", "koi", "any"}
 ALLERGY_WORDS = {"allergy", "allergic", "reaction", "elarji", "एलर्जी"}
@@ -112,6 +113,10 @@ def _negated(toks: list[str], start: int, end: int, blocked: set[int]) -> bool:
             break
         if _is_neg(toks[j]):
             return True
+        if toks[j] in COPULA:
+            # "khansi hai, balgam nahi": an affirmative "hai" closes the clause (ASR/normalising drops the comma),
+            # unless the negation follows it directly ("khansi hai nahi")
+            return j + 1 < len(toks) and _is_neg(toks[j + 1])
         seen += 1
     # English / "koi ... nahi": negation before
     for j in range(start - 1, max(-1, start - 3), -1):
