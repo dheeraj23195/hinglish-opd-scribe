@@ -121,3 +121,39 @@ def bedrock_complete(model_id: str, region: str = "ap-south-1", max_tokens: int 
         return r["output"]["message"]["content"][0]["text"]
 
     return complete
+
+
+def gemini_complete(model: str = "gemini-2.5-flash", api_key: str | None = None, max_tokens: int = 2000) -> Callable[[str], str]:
+    """Google Gemini API client, standard library only. Key from `api_key` or env GEMINI_API_KEY (never logged).
+
+    Free-tier requests may be used by Google to improve its products: use synthetic or
+    outside-written consults only, never real patient conversations."""
+    import os
+    import time
+    import urllib.error
+    import urllib.request
+
+    key = api_key or os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise RuntimeError("Set GEMINI_API_KEY (or pass api_key).")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
+    def complete(prompt: str) -> str:
+        body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
+                           "generationConfig": {"temperature": 0, "maxOutputTokens": max_tokens,
+                                                "responseMimeType": "application/json"}}).encode()
+        for attempt in range(3):
+            req = urllib.request.Request(url, data=body, method="POST",
+                                         headers={"Content-Type": "application/json", "x-goog-api-key": key})
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    data = json.loads(r.read())
+                return data["candidates"][0]["content"]["parts"][0]["text"]
+            except urllib.error.HTTPError as e:
+                if attempt < 2 and (e.code == 429 or e.code >= 500):
+                    time.sleep(5 * (attempt + 1))
+                    continue
+                raise RuntimeError(f"Gemini HTTP {e.code}: {e.read()[:300].decode(errors='replace')}") from None
+        raise RuntimeError("Gemini: retries exhausted")
+
+    return complete
